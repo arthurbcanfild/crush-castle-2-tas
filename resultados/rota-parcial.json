@@ -348,7 +348,18 @@
   "11772 clique 608 521",
   "11773 clique 455 334",
   "11774 clique 590 300",
-  "11775 r"
+  "11775 r",
+  "11835 clique 473 520",
+  "11841 clique 464 471",
+  "11843 espaco",
+  "11889 espaco",
+  "11918 espaco",
+  "11938 clique 341 520",
+  "11944 clique 339 483",
+  "11946 espaco",
+  "11995 espaco",
+  "12241 clique 608 521",
+  "12242 clique 455 334"
  ],
  "rota": [
   {
@@ -1127,18 +1138,28 @@
    "nome": "Deep Within",
    "entrada": 11774,
    "resumo": [
-    "proj 7: 4242 tiros em 211.21s = 1205 tiros/min; 1389155 quadros = 6577 quadros/s; 0 soluções guardadas",
-    "proj 5: 4242 tiros em 196.86s = 1293 tiros/min; 1323044 quadros = 6721 quadros/s; 0 soluções guardadas",
-    "proj 3: 4242 tiros em 237.42s = 1072 tiros/min; 1439534 quadros = 6063 quadros/s; 0 soluções guardadas",
-    "proj 13: 4242 tiros em 272.78s = 933 tiros/min; 1571314 quadros = 5760 quadros/s; 0 soluções guardadas",
-    "proj 11: 4242 tiros em 231.15s = 1101 tiros/min; 1232314 quadros = 5331 quadros/s; 0 soluções guardadas"
+    "proj 7: 4242 tiros em 225.57s = 1128 tiros/min; 1389155 quadros = 6158 quadros/s; 0 soluções guardadas",
+    "proj 5: 4242 tiros em 208.67s = 1220 tiros/min; 1323044 quadros = 6340 quadros/s; 0 soluções guardadas",
+    "proj 3: 4242 tiros em 246.41s = 1033 tiros/min; 1439534 quadros = 5842 quadros/s; 0 soluções guardadas",
+    "proj 13: 4242 tiros em 294.48s = 864 tiros/min; 1571314 quadros = 5336 quadros/s; 0 soluções guardadas",
+    "proj 11: 4242 tiros em 208.85s = 1219 tiros/min; 1232314 quadros = 5901 quadros/s; 0 soluções guardadas",
+    "seq [13, 5] atrasos [29]: 4242 tiros em 267.69s = 951 tiros/min; 1571426 quadros = 5870 quadros/s; 0 soluções guardadas",
+    "seq [13, 7] atrasos [26]: 4242 tiros em 263.57s = 966 tiros/min; 1570065 quadros = 5957 quadros/s; 2 soluções guardadas"
    ],
-   "candidatos": 0,
+   "candidatos": 2,
    "falhas": [],
-   "busca_s": 1198.6,
+   "busca_s": 1807.8,
    "proj_entrada": 7,
-   "proj": null,
-   "erro": "sem tiro confirmado"
+   "proj": 13,
+   "seq": [
+    13,
+    7
+   ],
+   "fim": 12241,
+   "quadros": 468,
+   "acoes": "11835 clique 473 520; 11841 clique 464 471; 11843 espaco; 11889 espaco; 11918 espaco; 11938 clique 341 520; 11944 clique 339 483; 11946 espaco; 11995 espaco",
+   "candidato": 0,
+   "tela": "main_map"
   }
  ]
 }

@@ -4,22 +4,38 @@ Meta: ficar abaixo do recorde humano do Any% em Flash, **9:31** (DieselR8, 25/05
 O tempo vai do clique em "New Game" até o OK depois do último castelo.
 A run **não será postada** (decisão do usuário). Tudo roda na nuvem.
 
-## Onde estamos (25/12/2026): etapa 2 em andamento
+## Onde estamos (25/12/2026): rota completa pronta e conferida no motor
 
-Etapa 1 (controle quadro a quadro no motor) está pronta; o resumo dela ficou mais abaixo.
+**Resultado medido: os 50 castelos em 352,975 s (5:52,975)**, contados do clique em "New Game" (quadro 260) até o
+clique no OK da janela de vitória do último castelo (quadro 14379), a 40 quadros por segundo.
+O recorde humano é 9:31,020 (571,02 s; run de DieselR8: https://www.youtube.com/watch?v=uqZPZFVBy1E).
+Diferença: 218,0 s a menos.
 
-### O que a etapa 2 já mediu
+- Filme: `filmes/rota-completa.txt` (teclas e cliques, quadro a quadro).
+- Conferência: `python3 ferramentas/final.py` roda o filme inteiro do zero no motor. Resultado: 50 castelos,
+  50 fins de castelo nos quadros previstos, 0 diferenças, tela final `main_end` (`resultados/rota-conferida.json`).
+- Tempo por castelo: `resultados/tabela-castelos.md`.
+
+### O que a etapa 2 mediu
 | Item | Resultado medido |
 |---|---|
 | Cópia da física em Rust (`rapido/`) | Dá o **mesmo resultado que o motor, bit a bit**, no castelo 1: 231 quadros seguidos com posição, ângulo, velocidade, sorteio e câmera idênticos. Mais 8 tiros variados (acertos e erros) e um plano de 2 tiros com recarga: todos iguais. |
-| Velocidade | Castelo 1: 2.020 tiros em 4 s nos 4 núcleos (~30 mil tiros/min), contra 57 tiros/min no motor. Castelo de 55 peças: ~3,6 mil quadros/s por núcleo. |
-| Piloto da rota (`ferramentas/rota.py`) | Encadeou os **33 primeiros castelos** (até "Light the Fuse"): 223,3 s de jogo desde o "New Game". Em todos, o fim previsto pelo rápido foi o fim medido no motor (0 divergências). A partir do castelo 25 o piloto também testa trocar de projétil. |
-| Troca de projétil | Medida no motor (`ferramentas/roda.py` → `resultados/roda.json`): a troca pega entre 61 e 69 quadros depois do R, conforme o projétil. |
-| Abertura curta | Do "New Game" ao 1º castelo em 7 quadros (antes 200): cliques nos quadros 261, 262 (história), 263 (região) e 267 (castelo). Conferido no motor com 22 castelos: todos terminam 193 quadros antes, sem mudar mais nada (4,8 s a menos). |
-| Vídeo | `motor gravar` (compilado com `--features video`) desenha de verdade em software; um quadro de teste saiu certo. O vídeo completo ainda não foi gravado. |
+| Velocidade | Castelo 1: 2.020 tiros em 4 s nos 4 núcleos (~30 mil tiros/min), contra 57 tiros/min no motor. Castelos grandes: de 5 a 15 mil quadros/s. |
+| Piloto da rota (`ferramentas/rota.py`) | Encadeou os 50 castelos. Em todos, o primeiro plano que o rápido propôs terminou no motor no quadro previsto (0 previsões erradas em 50 castelos, incluindo bombas, fogo, raio e gelo). |
+| Troca de projétil | Cliques medidos no motor (`ferramentas/roda.py` → `resultados/roda.json`): logo depois do R a troca pega entre 61 e 69 quadros; no meio do castelo, o piloto mede o atraso com tiros de teste. Houve troca em 15 castelos; em 5 deles há troca entre o 1º e o 2º tiro (gelo → 3 ferros ou 3 bombas). |
+| Abertura curta | Do "New Game" ao 1º castelo em 7 quadros (o piloto usava 200): cliques nos quadros 261, 262 (história), 263 (região) e 267 (castelo). O resto do filme foi adiantado em 193 quadros e conferido inteiro. |
+| Saída dos castelos | Clique no botão do mapa no quadro do fim e "Yes" no seguinte; o castelo seguinte é clicado 1 quadro depois (3 ou 4 quando abre província nova). |
 
-O tempo acima ainda **não** desconta os 4,8 s da abertura curta. Falta rodar os castelos 34 a 50.
-O recorde humano é 9:31 (571,02 s; run de DieselR8: https://www.youtube.com/watch?v=uqZPZFVBy1E).
+### O que **não** foi provado
+- Que o Flash Player de verdade dá o mesmo resultado que o Ruffle (motor). O filme vale para o Ruffle 0.8.0 com
+  relógio de 25 ms por quadro e semente de sorteio fixa. No Flash real o sorteio e os tempos podem ser outros.
+- Que este é o menor tempo possível. A busca olhou planos de 1 ou 2 tiros, 6 quadros de lançamento por tiro e poucos
+  projéteis alternativos; nos castelos 1 a 25 nem testou trocar de projétil. Dá para baixar mais.
+- Como o recorde humano conta o tempo (onde começa e onde termina o cronômetro) não foi conferido por mim: o
+  YouTube não abre daqui. A comparação usa o número do arquivo de análise do usuário (9:31,020).
+- Uma vez, ao retomar o piloto no castelo 43, ele não achou o botão do castelo no mapa; repetindo, achou. Não
+  descobri a causa. O filme final não depende disso (foi conferido inteiro, do zero), mas fica o registro.
+- Efeitos nunca usados num plano e por isso nunca comparados com o motor: paraquedas, bomba de detonador, ácido, portal.
 
 ### Como a etapa 2 funciona
 1. O motor (Ruffle sem tela) entra no castelo, aperta R e grava um **despejo**: todos os objetos da física

@@ -5,7 +5,7 @@ Para cada castelo: entra, aperta R, grava o estado (despejo), busca o tiro no si
 confere no motor (numa cópia) e, se o fim bater, segue para o mapa e para o próximo castelo.
 Guarda o filme e o resultado de cada castelo em saida/rota/rota.json.
 
-uso: python3 ferramentas/rota.py [ate=N] [buscar="opções do rapido buscar"]
+uso: python3 ferramentas/rota.py [ate=N] [de=N] [buscar="opções do rapido buscar"]
 """
 import json, os, subprocess, sys, time
 
@@ -14,7 +14,7 @@ os.chdir(RAIZ)
 MOTOR, RAPIDO, SWF, PASTA = "motor/target/release/motor", "rapido/target/release/rapido", "swf/a.swf", "saida/rota"
 OP = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
 ATE = int(OP.get("ate", 50))
-BUSCAR = OP.get("buscar", "l=20 rmin=10 rmax=110 mostrar=40").split()
+BUSCAR = OP.get("buscar", "l=6 tiros=2 feixe=6 mostrar=6").split()
 MAPA, SIM = (608, 521), (455, 334)
 FASES = json.load(open("fases.json"))
 
@@ -74,25 +74,80 @@ def local(prov):
     return r, prov
 
 
+def entrar(m, filme, q, i):
+    """No mapa, no quadro q: clica até entrar no castelo i. Devolve o quadro em que entrou (ou None)."""
+    prox = FASES[i]
+    reg, pl = local(prox["provincia"])
+    for espera in range(1, 60):
+        cast, regioes = botoes(m.cmd("filhos map:3"))
+        x, y, vis = cast[(reg, pl, prox["castelo"])]
+        if vis:
+            es = estados(m.cmd(f"testar {q + 1} | {q + 1} clique {x:.0f} {y:.0f}"))
+            if es and es[-1]["tela"] == "main_game":
+                filme.append(f"{q + 1} clique {x:.0f} {y:.0f}")
+                m.cmd(f"ir {q + 1} | {q + 1} clique {x:.0f} {y:.0f}")
+                return q + 1
+            m.cmd(f"ir {q + 1}")
+            q += 1
+            continue
+        # castelo escondido: ou estamos no mapa do mundo (clicar na região) ou ele ainda vai aparecer
+        x0, y0, x1, y1 = regioes[reg]
+        clicou = False
+        if espera == 1:
+            for fx, fy in [(0.5, 0.5), (0.4, 0.5), (0.6, 0.5), (0.5, 0.4), (0.5, 0.6), (0.3, 0.3), (0.7, 0.7), (0.3, 0.7), (0.7, 0.3)]:
+                cx, cy = x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy
+                t = m.cmd(f"testar {q + 1} filhos=map:1 | {q + 1} clique {cx:.0f} {cy:.0f}")
+                if any(f"region{reg}_mc" in l and "vis=1" in l and "world" not in l for l in t):
+                    filme.append(f"{q + 1} clique {cx:.0f} {cy:.0f}")
+                    m.cmd(f"ir {q + 1} | {q + 1} clique {cx:.0f} {cy:.0f}")
+                    q += 1
+                    clicou = True
+                    print(f"  região {reg}: clique em {cx:.0f},{cy:.0f} no quadro {q}", flush=True)
+                    break
+        if not clicou:
+            m.cmd(f"ir {q + 1}")
+            q += 1
+    return None
+
+
+def salvar(filme, rota):
+    json.dump(dict(filme=filme, rota=rota), open(f"{PASTA}/rota.json", "w"), indent=1, ensure_ascii=False)
+    open(f"{PASTA}/filme.txt", "w").write("\n".join(filme) + "\n")
+
+
 def main():
     t0 = time.time()
     os.makedirs(PASTA, exist_ok=True)
     m = Motor()
-    filme = [l.strip() for l in open("filmes/castelo1-entrada.txt") if l.strip() and not l.startswith("#")]
-    q = max(int(l.split()[0]) for l in filme)
-    e = estados(m.cmd(f"ir {q} | " + "; ".join(filme)))[-1]
-    assert e["tela"] == "main_game", e
-    rota = []
-    for i, fase in enumerate(FASES[:ATE]):
+    de = int(OP.get("de", 0))  # de=N: aproveita os castelos 0..N-1 já feitos e refaz do N em diante
+    rota, filme = [], [l.strip() for l in open("filmes/castelo1-entrada.txt") if l.strip() and not l.startswith("#")]
+    if de > 0:
+        ant = json.load(open(f"{PASTA}/rota.json"))
+        rota = ant["rota"][:de]
+        assert len(rota) == de and "fim" in rota[-1], "não há castelos feitos até aí"
+        q = rota[-1]["fim"] + 1
+        filme = [l for l in ant["filme"] if int(l.split()[0]) <= q]
+        e = estados(m.cmd(f"ir {q} | " + "; ".join(filme)))[-1]
+        assert e["tela"] == "main_map", e
+        q = entrar(m, filme, q, de)
+        assert q, "não entrou"
+    else:
+        q = max(int(l.split()[0]) for l in filme)
+        e = estados(m.cmd(f"ir {q} | " + "; ".join(filme)))[-1]
+        assert e["tela"] == "main_game", e
+    for i in range(de, min(ATE, len(FASES))):
+        fase = FASES[i]
         # estamos no quadro q, recém-entrados no castelo i
         desp = f"{PASTA}/d{i:02d}.txt"
         filme.append(f"{q + 1} r")
         m.cmd(f"ir {q + 1} despejo={desp} | {q + 1} r")
         q += 1
+        tb = time.time()
         r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + BUSCAR, capture_output=True, text=True).stdout
-        cands = [l for l in r.splitlines() if l.startswith("CAND") and "fim=0 " not in l]
+        tb = time.time() - tb
+        cands = [l for l in r.splitlines() if l.startswith("CAND")]
         resumo = [l for l in r.splitlines() if "tiros em" in l]
-        achou = None
+        achou, falhas = None, []
         for k, c in enumerate(cands[:10]):
             cab, acoes = c.split("|")
             fim = int(cab.split()[1].split("=")[1])
@@ -101,11 +156,13 @@ def main():
             if fim_motor == fim:
                 achou = (fim, acoes.strip(), k)
                 break
+            falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes.strip()))
             print(f"  castelo {i}: candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes.strip()}", flush=True)
-        info = dict(i=i, nome=fase["nome"], entrada=q - 1, resumo=resumo, candidatos=len(cands))
+        info = dict(i=i, nome=fase["nome"], entrada=q - 1, resumo=resumo, candidatos=len(cands), falhas=falhas, busca_s=round(tb, 1))
         if not achou:
             info["erro"] = "sem tiro confirmado"
             rota.append(info)
+            salvar(filme, rota)
             print(f"castelo {i} ({fase['nome']}): PAROU — {len(cands)} candidatos, nenhum confirmado. {resumo}", flush=True)
             break
         fim, acoes, k = achou
@@ -113,52 +170,16 @@ def main():
         es = estados(m.cmd(f"ir {fim + 1} | {acoes}; {fim} clique {MAPA[0]} {MAPA[1]}; {fim + 1} clique {SIM[0]} {SIM[1]}"))
         info.update(fim=fim, quadros=fim + 1 - (q - 1), acoes=acoes, candidato=k, tela=es[-1]["tela"])
         rota.append(info)
-        print(f"castelo {i} ({fase['nome']}): entrou {q - 1}, fim {fim}, {info['quadros']} quadros; tela {es[-1]['tela']}; total {fim + 1} quadros = {(fim + 1 - 260) / 40:.1f}s desde o New Game", flush=True)
+        print(f"castelo {i} ({fase['nome']}): entrou {q - 1}, fim {fim}, {info['quadros']} quadros, {acoes.count('espaco') // 2} tiro(s), busca {tb:.0f}s; tela {es[-1]['tela']}; total {(fim + 1 - 260) / 40:.1f}s desde o New Game", flush=True)
         q = fim + 1
-        json.dump(dict(filme=filme, rota=rota), open(f"{PASTA}/rota.json", "w"), indent=1, ensure_ascii=False)
+        salvar(filme, rota)
         if es[-1]["tela"] != "main_map" or i + 1 >= len(FASES):
             break
-        # próximo castelo: descobrir onde clicar e em que quadro o clique pega
-        prox = FASES[i + 1]
-        reg, pl = local(prox["provincia"])
-        entrou = False
-        for espera in range(1, 60):
-            cast, regioes = botoes(m.cmd("filhos map:3"))
-            x, y, vis = cast[(reg, pl, prox["castelo"])]
-            if vis:
-                es = estados(m.cmd(f"testar {q + 1} | {q + 1} clique {x:.0f} {y:.0f}"))
-                if es and es[-1]["tela"] == "main_game":
-                    filme.append(f"{q + 1} clique {x:.0f} {y:.0f}")
-                    m.cmd(f"ir {q + 1} | {q + 1} clique {x:.0f} {y:.0f}")
-                    q += 1
-                    entrou = True
-                    break
-                m.cmd(f"ir {q + 1}")
-                q += 1
-                continue
-            # castelo escondido: ou estamos no mapa do mundo (clicar na região) ou ele ainda vai aparecer
-            mundo = m.cmd("num map.world_mc.visible")
-            x0, y0, x1, y1 = regioes[reg]
-            clicou = False
-            if espera == 1:
-                for fx, fy in [(0.5, 0.5), (0.4, 0.5), (0.6, 0.5), (0.5, 0.4), (0.5, 0.6), (0.3, 0.3), (0.7, 0.7), (0.3, 0.7), (0.7, 0.3)]:
-                    cx, cy = x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy
-                    t = m.cmd(f"testar {q + 1} filhos=map:1 | {q + 1} clique {cx:.0f} {cy:.0f}")
-                    if any(f"region{reg}_mc" in l and "vis=1" in l and l.startswith("map/") and "world" not in l for l in t):
-                        filme.append(f"{q + 1} clique {cx:.0f} {cy:.0f}")
-                        m.cmd(f"ir {q + 1} | {q + 1} clique {cx:.0f} {cy:.0f}")
-                        q += 1
-                        clicou = True
-                        print(f"  região {reg}: clique em {cx:.0f},{cy:.0f} no quadro {q}", flush=True)
-                        break
-            if not clicou:
-                m.cmd(f"ir {q + 1}")
-                q += 1
-        if not entrou:
+        q = entrar(m, filme, q, i + 1)
+        if not q:
             print(f"não consegui entrar no castelo {i + 1}", flush=True)
             break
-    json.dump(dict(filme=filme, rota=rota), open(f"{PASTA}/rota.json", "w"), indent=1, ensure_ascii=False)
-    open(f"{PASTA}/filme.txt", "w").write("\n".join(filme) + "\n")
+    salvar(filme, rota)
     print(f"fim: {len(rota)} castelos, quadro {q}, {time.time() - t0:.0f}s de máquina")
 
 

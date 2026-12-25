@@ -1,12 +1,12 @@
 #!/bin/bash
-# Confere o simulador rápido contra o motor em um tiro: ./ferramentas/conferir.sh <lançar> <soltar> [ate]
-# Usa a entrada do castelo 1 (filmes/castelo1-melhor.txt até o R do quadro 461).
+# Confere o simulador rápido contra o motor, quadro a quadro, num trecho de castelo.
+# uso: ./ferramentas/conferir.sh <filme até o R do castelo> <quadro do R> "<ações; ações>" <último quadro>
+# ex.: ./ferramentas/conferir.sh filmes/castelo1-melhor.txt 461 "514 espaco; 564 espaco" 692
 cd "$(dirname "$0")/.."
-L=$1; R=$2; ATE=${3:-760}; D=saida/conf; mkdir -p $D
-F=$D/f-$L-$R.txt
-awk '$1<=461' filmes/castelo1-melhor.txt > $F
-echo "$L espaco" >> $F; echo "$R espaco" >> $F
-./motor/target/release/motor swf/a.swf rodar $F ate=$ATE despejo=461:$D/d-$L-$R.txt traco=$D/t-$L-$R.txt > /dev/null 2>&1
-echo -n "lançar=$L soltar=$R: "
-./rapido/target/release/rapido comparar $D/d-$L-$R.txt $D/t-$L-$R.txt $F de=461 | head -3 | cut -c1-220
-rm -f $D/t-$L-$R.txt $D/d-$L-$R.txt
+PRE=$1; Q0=$2; AC=$3; ATE=$4; D=saida/conf; mkdir -p $D
+N=$D/$$
+awk -v q=$Q0 '$1<=q' $PRE > $N.f
+echo "$AC" | tr ';' '\n' | sed 's/^ *//' >> $N.f
+./motor/target/release/motor swf/a.swf rodar $N.f ate=$ATE despejo=$Q0:$N.d traco=$N.t > /dev/null 2>&1
+./rapido/target/release/rapido comparar $N.d $N.t $N.f de=$Q0 | head -${5:-3} | cut -c1-230
+rm -f $N.t $N.d $N.f

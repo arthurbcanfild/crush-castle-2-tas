@@ -4,6 +4,7 @@
 //! uso:
 //!   rapido comparar <despejo> <traço> <filme>
 //!       roda a partir do despejo aplicando o filme e confere cada quadro com o traço do motor.
+mod busca;
 mod carga;
 mod fisica;
 mod jogo;
@@ -121,70 +122,29 @@ fn main() {
             println!("IGUAL em {ok} quadros, câmera diferente em {cam_dif} ({:.3}s) mortos={}/{} fim={} mortes={:?} inexato={}", t0.elapsed().as_secs_f64(), s.jogo.mortos, s.jogo.total, s.jogo.fim, s.jogo.mortes, s.jogo.inexato);
         }
         "buscar" => {
-            // rapido buscar <despejo> q0=<quadro do despejo> [l=N] [rmin=N] [rmax=N] [limite=N]
-            // Um tiro só: testa cada quadro de lançamento e de soltura e lista os que terminam antes.
+            // rapido buscar <despejo> q0=<quadro do despejo> [tiros=N] [feixe=N] [l=N] [rmin=N] [rmax=N]
+            //        [horizonte=N] [limite=N] [mostrar=N]
             let mut base = carga::carregar(&std::fs::read_to_string(&a[2]).unwrap());
             base.entrada();
             let q0 = op("q0", 0) as u32;
-            let (nl, rmin, rmax, limite) = (op("l", 12) as u32, op("rmin", 20) as u32, op("rmax", 80) as u32, op("limite", 700) as u32);
+            let cfg = busca::Config {
+                nl: op("l", 4) as u32,
+                rmin: op("rmin", 10) as u32,
+                rmax: op("rmax", 110) as u32,
+                horizonte: op("horizonte", 400) as u32,
+                tiros: op("tiros", 1) as u32,
+                feixe: op("feixe", 8) as usize,
+                guardar: op("mostrar", 15) as usize,
+                limite: q0 + op("limite", 1500) as u32,
+            };
             let t0 = std::time::Instant::now();
-            // anda até o primeiro quadro em que o trabuco aparece (antes disso o espaço não lança)
-            let mut q = q0 + 1;
-            while !base.trabuco_visivel() {
-                base.quadro();
-                base.passo_camera();
-                q += 1;
-            }
-            let primeiro = q;
-            let mut partidas = vec![];
-            for _ in 0..nl {
-                partidas.push((q, base.clone()));
-                base.quadro();
-                base.passo_camera();
-                q += 1;
-            }
-            let quadros = std::sync::atomic::AtomicU64::new(0);
-            let res = std::sync::Mutex::new(Vec::<(u32, u32, u32, u32)>::new());
-            let fila = std::sync::Mutex::new(partidas);
-            std::thread::scope(|sc| {
-                for _ in 0..std::thread::available_parallelism().map_or(1, |n| n.get()) {
-                    sc.spawn(|| loop {
-                        let Some((l, mut s)) = fila.lock().unwrap().pop() else { break };
-                        s.next_trebuchet_state();
-                        let mut n = 0u64;
-                        for r in l + 1..=l + rmax {
-                            s.quadro();
-                            s.passo_camera();
-                            n += 1;
-                            if r < l + rmin {
-                                continue;
-                            }
-                            let mut t = s.clone();
-                            t.next_trebuchet_state();
-                            let mut qq = r;
-                            while t.jogo.fim == 0 && qq < q0 + limite {
-                                t.quadro();
-                                t.passo_camera();
-                                qq += 1;
-                                n += 1;
-                            }
-                            // quadro do motor em que a partida acaba
-                            let fim = if t.jogo.fim == 0 { 0 } else { q0 + t.jogo.fim - 1 };
-                            res.lock().unwrap().push((fim, l, r, t.jogo.mortos as u32));
-                        }
-                        quadros.fetch_add(n, std::sync::atomic::Ordering::Relaxed);
-                    });
-                }
-            });
-            let mut res = res.into_inner().unwrap();
+            let r = busca::buscar(base, q0, &cfg);
             let dt = t0.elapsed().as_secs_f64();
-            let n = quadros.into_inner();
-            let ganhos = res.iter().filter(|x| x.0 != 0).count();
-            println!("primeiro quadro com trabuco à vista: {primeiro}");
-            println!("{} tiros em {dt:.2}s = {:.0} tiros/min; {n} quadros = {:.0} quadros/s; {ganhos} tiros derrubam o castelo", res.len(), res.len() as f64 / dt * 60.0, n as f64 / dt);
-            res.sort_by_key(|x| (x.0 == 0, x.0, x.1, x.2));
-            for (fim, l, r, m) in res.iter().take(op("mostrar", 15) as usize) {
-                println!("CAND fim={fim} mortos={m} | {l} espaco; {r} espaco");
+            println!("primeiro quadro com trabuco à vista: {}", r.primeiro);
+            println!("{} tiros em {dt:.2}s = {:.0} tiros/min; {} quadros = {:.0} quadros/s; {} soluções guardadas", r.tiros, r.tiros as f64 / dt * 60.0, r.quadros, r.quadros as f64 / dt, r.solucoes.len());
+            for s in &r.solucoes {
+                let ac: Vec<String> = s.acoes.iter().map(|(q, a)| format!("{q} {a}")).collect();
+                println!("CAND fim={} tiros={} | {}", s.fim, s.acoes.len() / 2, ac.join("; "));
             }
         }
         _ => eprintln!("modo desconhecido"),

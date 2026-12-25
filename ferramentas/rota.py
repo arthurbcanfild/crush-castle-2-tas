@@ -22,6 +22,8 @@ SECAO = [0] * 6 + [1] * 5 + [2] * 5
 RUINS = {int(x) for x in OP.get("ruins", "8,9,10").split(",") if x}
 # para quais projéteis vale tentar trocar
 TROCAS = [int(x) for x in OP.get("trocas", "7,5,6,3").split(",") if x]
+# sequências com troca de projétil entre os tiros: seqs=13>5,13>7
+SEQS = [[int(p) for p in x.split(">")] for x in OP.get("seqs", "").split(",") if x]
 RODA = json.load(open("resultados/roda.json")) if os.path.exists("resultados/roda.json") else {}
 FASES = json.load(open("fases.json"))
 
@@ -117,6 +119,58 @@ def entrar(m, filme, q, i):
     return None
 
 
+def material(linhas):
+    return next((l.split("= ")[1].strip() for l in linhas if l.startswith("game.trebuchet._projectileMaterial")), None)
+
+
+def troca_inicial(m, q, cur, p):
+    """Cliques para trocar do projétil cur para o p logo depois do R (quadro q). Confere no motor em que
+    quadro a troca pega (pode variar 1 quadro). Devolve (ações, quadro da troca) ou None."""
+    cl = RODA.get(str(SECAO[cur]), {}).get(str(p))
+    if not cl:
+        return None
+    for desl in (0, 1, 2, -1):
+        ac = "; ".join(f"{q + d + desl} clique {x} {y}" for d, x, y in cl)
+        qt = q + cl[-1][0] + desl
+        if material(m.cmd(f"testar {qt} txt=game.trebuchet._projectileMaterial | {ac}")) == PROJ[p]:
+            return ac, qt
+    return None
+
+
+def calibrar(m, q, cliques, qt, sq):
+    """Mede no motor, com tiros de teste, quantos quadros depois da recarga pega cada troca do meio da
+    sequência sq. Devolve a lista de atrasos (None onde o projétil não muda), ou None se não conseguiu."""
+    base = [cliques] if cliques else []
+    t0 = max(qt, q + 52) + 4
+    atrasos = []
+    for a, b in zip(sq, sq[1:]):
+        tiro = [f"{t0} espaco", f"{t0 + 40} espaco"]
+        es = estados(m.cmd(f"testar {t0 + 260} | " + "; ".join(base + tiro + [f"{t} espaco" for t in range(t0 + 41, t0 + 261)])))
+        k = next((n for n, e in enumerate(es) if e["q"] > t0 + 40 and e["trabuco"] == "released"), None)
+        T = next((e["q"] for e in es[k:] if e["trabuco"] == "loaded"), None) if k is not None else None
+        if T is None:
+            return None
+        base += tiro + [f"{T} espaco"]
+        if a == b:
+            atrasos.append(None)
+            t0 = T + 30
+            continue
+        cl = RODA.get(str(SECAO[a]), {}).get(str(b))
+        if not cl:
+            return None
+        for desl in (0, 1, 2, -1, 3, 4, -2):
+            ac = [f"{T - 40 + d + desl} clique {x} {y}" for d, x, y in cl]
+            qt2 = T - 40 + cl[-1][0] + desl
+            if material(m.cmd(f"testar {qt2} txt=game.trebuchet._projectileMaterial | " + "; ".join(base + ac))) == PROJ[b]:
+                atrasos.append(qt2 - T)
+                base += ac
+                t0 = qt2 + 8
+                break
+        else:
+            return None
+    return atrasos
+
+
 def salvar(filme, rota):
     json.dump(dict(filme=filme, rota=rota), open(f"{PASTA}/rota.json", "w"), indent=1, ensure_ascii=False)
     open(f"{PASTA}/filme.txt", "w").write("\n".join(filme) + "\n")
@@ -162,14 +216,9 @@ def main():
             cl = RODA.get(str(SECAO[cur]), {}).get(str(p))
             if not cl:
                 continue
-            # confere no motor em que quadro a troca pega (pode variar 1 quadro)
-            for desl in (0, 1, 2, -1):
-                ac = "; ".join(f"{q + d + desl} clique {x} {y}" for d, x, y in cl)
-                qt = q + cl[-1][0] + desl
-                t = m.cmd(f"testar {qt} txt=game.trebuchet._projectileMaterial | {ac}")
-                if any(l.startswith("game.trebuchet._projectileMaterial") and l.split("= ")[1].strip() == PROJ[p] for l in t):
-                    opcoes.append((p, ac, qt))
-                    break
+            t = troca_inicial(m, q, cur, p)
+            if t:
+                opcoes.append((p, t[0], t[1]))
         achou, falhas, cands, resumo, melhor = None, [], [], [], None
         for p, cliques, qt in opcoes:
             extra = [f"troca={p}:{qt}"] if cliques else []
@@ -192,10 +241,57 @@ def main():
                     break
                 falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, proj=p))
                 print(f"  castelo {i}: projétil {p}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
+        # sequências com troca no meio (ex.: seqs=13>5 = gelo no 1º tiro, 3 ferros no 2º)
+        for sq in SEQS:
+            if any(p >= livres for p in sq):
+                continue
+            ini = ("", 0) if sq[0] == cur else next(((ac, qt) for p, ac, qt in opcoes if p == sq[0]), None) or troca_inicial(m, q, cur, sq[0])
+            if ini is None:
+                print(f"  castelo {i}: sequência {sq}: não consegui a troca inicial", flush=True)
+                continue
+            cliques, qt = ini
+            atrasos = calibrar(m, q, cliques, qt, sq)
+            if atrasos is None:
+                print(f"  castelo {i}: sequência {sq}: não consegui medir a troca do meio", flush=True)
+                continue
+            extra = [f"troca={sq[0]}:{qt}"] if cliques else []
+            extra.append("seq=" + ",".join("-" if a is None else f"{b}@{a}" for a, b in zip(atrasos, sq[1:])))
+            if melhor:
+                extra.append(f"corte={melhor[0]}")
+            args = [b for b in BUSCAR if not b.startswith("tiros=")] + [f"tiros={len(sq)}"]
+            r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + args + extra, capture_output=True, text=True).stdout
+            cs = [l for l in r.splitlines() if l.startswith("CAND")]
+            resumo += [f"seq {sq} atrasos {atrasos}: " + l for l in r.splitlines() if "tiros em" in l]
+            cands += cs
+            for k, c in enumerate(cs[:6]):
+                cab, acoes = c.split("|")
+                fim = int(cab.split()[1].split("=")[1])
+                if melhor and fim >= melhor[0]:
+                    break
+                # ações do rápido: lançar, soltar, recarregar (a cada 3 "espaco" começa outro tiro), "troca"
+                partes, n, esp = [cliques] if cliques else [], 0, 0
+                for a in acoes.strip().split("; "):
+                    qa, oq = a.split()
+                    if oq.startswith("troca"):
+                        cl = RODA[str(SECAO[sq[n - 1]])][str(sq[n])]
+                        partes += [f"{int(qa) - cl[-1][0] + d} clique {x} {y}" for d, x, y in cl]
+                    else:
+                        partes.append(a)
+                        esp += 1
+                        if esp % 3 == 0:
+                            n += 1
+                acoes = "; ".join(partes)
+                es = estados(m.cmd(f"testar {fim} | {acoes}"))
+                fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
+                if fim_motor == fim:
+                    melhor = (fim, acoes, k, sq[0], sq)
+                    break
+                falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, seq=sq))
+                print(f"  castelo {i}: sequência {sq}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
         if melhor:
             achou = melhor[:3]
         tb = time.time() - tb
-        info = dict(i=i, nome=fase["nome"], entrada=q - 1, resumo=resumo, candidatos=len(cands), falhas=falhas, busca_s=round(tb, 1), proj_entrada=cur, proj=melhor[3] if melhor else None)
+        info = dict(i=i, nome=fase["nome"], entrada=q - 1, resumo=resumo, candidatos=len(cands), falhas=falhas, busca_s=round(tb, 1), proj_entrada=cur, proj=melhor[3] if melhor else None, seq=melhor[4] if melhor and len(melhor) > 4 else None)
         if not achou:
             info["erro"] = "sem tiro confirmado"
             rota.append(info)

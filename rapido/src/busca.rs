@@ -27,7 +27,15 @@ pub struct Config {
     pub guardar: usize,
     /// não passar deste quadro (do motor)
     pub limite: u32,
+    /// troca de projétil antes do tiro 2, 3...: (projétil, quadros depois da recarga em que a troca pega)
+    pub seq: Vec<Option<(u16, u32)>>,
 }
+
+/// nome da ação "trocar para o projétil P" (o piloto transforma nos cliques da roda)
+pub const TROCA: [&str; 16] = [
+    "troca0", "troca1", "troca2", "troca3", "troca4", "troca5", "troca6", "troca7", "troca8", "troca9", "troca10", "troca11", "troca12", "troca13",
+    "troca14", "troca15",
+];
 
 #[derive(Clone)]
 pub struct No {
@@ -103,7 +111,7 @@ impl Comum<'_> {
 
 /// Expande um nó: carrega (se já atirou), espera o trabuco aparecer e testa lançamentos e solturas.
 /// Devolve os estados que podem receber mais um tiro, com a nota.
-fn expandir(no: &No, c: &Comum, continua: bool) -> (Vec<((i32, i64), No)>, u32) {
+fn expandir(no: &No, c: &Comum, continua: bool, nivel: u32) -> (Vec<((i32, i64), No)>, u32) {
     let cfg = c.cfg;
     let mut s = no.s.clone();
     let mut q = no.q;
@@ -112,6 +120,20 @@ fn expandir(no: &No, c: &Comum, continua: bool) -> (Vec<((i32, i64), No)>, u32) 
     if s.jogo.testado == RELEASED {
         acoes.push((q, "espaco"));
         s.next_trebuchet_state();
+        if let Some(Some((p, atraso))) = cfg.seq.get(nivel as usize - 2).copied() {
+            if p != s.jogo.cur_proj {
+                for _ in 0..atraso {
+                    if q >= c.corte.load(Ordering::Relaxed) || s.jogo.fim != 0 {
+                        return (vec![], 0);
+                    }
+                    passo(&mut s, &mut q);
+                    n += 1;
+                }
+                assert!(s.jogo.testado == LOADED, "troca com o trabuco sem carga");
+                s.escolher(p);
+                acoes.push((q, TROCA[p as usize]));
+            }
+        }
     }
     while !(s.jogo.testado == LOADED && s.trabuco_visivel()) {
         if q >= c.corte.load(Ordering::Relaxed) || s.jogo.fim != 0 {
@@ -190,7 +212,7 @@ pub fn buscar(base: Sim, q: u32, cfg: &Config) -> Resultado {
     for nivel in 1..=cfg.tiros {
         let mut cands = vec![];
         for no in &feixe {
-            let (mut v, p) = expandir(no, &c, nivel < cfg.tiros);
+            let (mut v, p) = expandir(no, &c, nivel < cfg.tiros, nivel);
             if nivel == 1 {
                 primeiro = p;
             }

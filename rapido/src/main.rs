@@ -137,6 +137,10 @@ fn main() {
                 guardar: op("mostrar", 15) as usize,
                 // corte=Q: só interessam soluções que terminem antes do quadro Q
                 limite: (q0 + op("limite", 1500) as u32).min(op("corte", i64::MAX >> 33) as u32),
+                // seq=P@A,P@A: antes do tiro 2, 3... troca para o projétil P, A quadros depois da recarga ("-" = não troca)
+                seq: a.iter().find_map(|x| x.strip_prefix("seq=")).map_or(vec![], |t| {
+                    t.split(',').map(|x| x.split_once('@').map(|(p, d)| (p.parse().unwrap(), d.parse().unwrap()))).collect()
+                }),
             };
             let t0 = std::time::Instant::now();
             // troca=P:Q — no quadro Q (do motor) o projétil P é escolhido na roda (o piloto põe os cliques no filme)
@@ -158,7 +162,7 @@ fn main() {
             println!("{} tiros em {dt:.2}s = {:.0} tiros/min; {} quadros = {:.0} quadros/s; {} soluções guardadas", r.tiros, r.tiros as f64 / dt * 60.0, r.quadros, r.quadros as f64 / dt, r.solucoes.len());
             for s in &r.solucoes {
                 let ac: Vec<String> = s.acoes.iter().map(|(q, a)| format!("{q} {a}")).collect();
-                println!("CAND fim={} tiros={} | {}", s.fim, s.acoes.len() / 2, ac.join("; "));
+                println!("CAND fim={} tiros={} | {}", s.fim, s.acoes.iter().filter(|x| x.1 == "espaco").count() / 2, ac.join("; "));
             }
         }
         _ => eprintln!("modo desconhecido"),

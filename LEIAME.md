@@ -80,4 +80,5 @@ for d in $(seq 44 52); do echo "d$d | 461 r; 514 espaco; $((514+d)) espaco"; don
 
 ## Vídeos indicados pelo usuário (YouTube bloqueado na nuvem)
 - Guia: https://youtu.be/6woGQaAKlgE (55:40; resumo em `guia-notas.md`)
-- Run: https://youtu.be/ojgAh4JM7Oo (não é o vídeo registrado no 9:31; **falta saber o tempo dela**)
+- https://youtu.be/ojgAh4JM7Oo é uma run do Crush the Castle **1**, não do 2 (correção do usuário, repassada pela
+  sessão que criou esta). Não serve de referência. O recorde a bater continua sendo 9:31 no Any% do jogo 2.

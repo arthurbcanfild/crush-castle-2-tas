@@ -5,7 +5,7 @@ Só para medir: libera todos os projéteis mexendo no jogo salvo (comando `por`)
 Grava saida/roda.json: para cada seção inicial da roda (0 pedreiro, 1 técnico, 2 mago) e cada projétil,
 a lista de cliques [quadro após o R, x, y] mais cedo que troca para ele.
 """
-import json, sys
+import json, os, sys
 from rota import Motor, estados, entrar
 
 PROJ = ["rw", "rwc", "rs", "rsc", "ri", "ric", "rb", "rbc", "rfb", "rpb", "rrb", "rf", "rl", "rr", "ra", "rp"]
@@ -71,7 +71,7 @@ def medir(m, r0, sec0):
 
 def main():
     m = Motor()
-    filme = [l.strip() for l in open("saida/f5.txt") if l.strip()]
+    filme = [l.strip() for l in open("filmes/ate-castelo5.txt") if l.strip()]
     q = max(int(l.split()[0]) for l in filme)
     m.cmd(f"ir {q} | " + "; ".join(filme))
     print(m.cmd("por saveObject.provincesUnlocked 15"))
@@ -88,6 +88,7 @@ def main():
         sec0 = int(float(m.cmd("num game.hud._curWheelSection")[0].split("= ")[1]))
         print(f"R no quadro {r0}; estado no quadro {r0 + 58}: {e[-1]}; seção {sec0}", flush=True)
         tudo[sec0] = medir(m, r0, sec0)
+        os.makedirs("saida", exist_ok=True)
         json.dump(tudo, open("saida/roda.json", "w"), indent=1)
         if alvo is None:
             break

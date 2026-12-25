@@ -1,6 +1,8 @@
 # TAS de Crush the Castle 2 (Flash)
 
 Meta: ficar abaixo do recorde humano do Any% em Flash, **9:31** (DieselR8, 25/05/2025, speedrun.com).
+Como o projeto foi feito, o que travou e o que ficou em aberto: `ANDAMENTO.md`.
+
 O tempo vai do clique em "New Game" até o OK depois do último castelo.
 A run **não será postada** (decisão do usuário). Tudo roda na nuvem.
 
@@ -19,7 +21,7 @@ Diferença: 218,0 s a menos.
 ### O que a etapa 2 mediu
 | Item | Resultado medido |
 |---|---|
-| Cópia da física em Rust (`rapido/`) | Dá o **mesmo resultado que o motor, bit a bit**, no castelo 1: 231 quadros seguidos com posição, ângulo, velocidade, sorteio e câmera idênticos. Mais 8 tiros variados (acertos e erros) e um plano de 2 tiros com recarga: todos iguais. |
+| Cópia da física em Rust (`rapido/`) | Dá o **mesmo resultado que o motor, bit a bit**, no castelo 1: 231 quadros seguidos com posição, ângulo, velocidade, sorteio e câmera idênticos. Mais 8 tiros variados (acertos e erros) e, no castelo 2, um plano de 2 tiros com recarga: todos iguais. |
 | Velocidade | Castelo 1: 2.020 tiros em 4 s nos 4 núcleos (~30 mil tiros/min), contra 57 tiros/min no motor. Castelos grandes: de 5 a 15 mil quadros/s. |
 | Piloto da rota (`ferramentas/rota.py`) | Encadeou os 50 castelos. Em todos, o primeiro plano que o rápido propôs terminou no motor no quadro previsto (0 previsões erradas em 50 castelos, incluindo bombas, fogo, raio e gelo). |
 | Troca de projétil | Cliques medidos no motor (`ferramentas/roda.py` → `resultados/roda.json`): logo depois do R a troca pega entre 61 e 69 quadros; no meio do castelo, o piloto mede o atraso com tiros de teste. Houve troca em 15 castelos; em 5 deles há troca entre o 1º e o 2º tiro (gelo → 3 ferros ou 3 bombas). |
@@ -36,6 +38,8 @@ Diferença: 218,0 s a menos.
   YouTube não abre daqui. A comparação usa o número do arquivo de análise do usuário (9:31,020).
 - Uma vez, ao retomar o piloto no castelo 43, ele não achou o botão do castelo no mapa; repetindo, achou. Não
   descobri a causa. O filme final não depende disso (foi conferido inteiro, do zero), mas fica o registro.
+- A igualdade **bit a bit** foi medida nos castelos 1 e 2 (tronco). Nos outros, com bombas, fogo, raio e gelo, o que foi
+  conferido é o quadro em que o castelo termina.
 - Efeitos nunca usados num plano e por isso nunca comparados com o motor: paraquedas, bomba de detonador, ácido, portal.
 
 ### Como a etapa 2 funciona
@@ -44,13 +48,6 @@ Diferença: 218,0 s a menos.
 2. O `rapido` carrega o despejo e testa milhares de tiros (lançar/soltar, 1 ou 2 tiros, com ou sem troca de projétil).
 3. O melhor plano é rodado no motor numa cópia (fork). Só entra no filme se o quadro do fim for o previsto.
 4. Clique no botão do mapa + "Yes", clique no castelo seguinte, e repete.
-
-### O que **não** foi provado
-- Que o Flash Player de verdade dá o mesmo resultado que o motor (vale o que já estava dito na etapa 1).
-- Que os tempos por castelo são os melhores possíveis: a busca atual olha 1 ou 2 tiros, 6 quadros de lançamento e
-  poucos projéteis alternativos (3 bombas, 3 ferros, bomba, 3 pedras).
-- Efeitos ainda não conferidos contra o motor por nunca terem sido usados num plano: paraquedas, bomba de detonador,
-  fogo, raio, gelo, ácido. O piloto só aceita plano confirmado no motor, então um erro aí aparece como "não confirmado".
 
 ## Etapa 1 (concluída)
 
@@ -61,13 +58,13 @@ Diferença: 218,0 s a menos.
 | Tiros por minuto | **57** nos 4 núcleos, no castelo 1 (192 tiros em 200 s). |
 | Melhor castelo 1 | **233 quadros = 5,83 s** do clique no castelo até voltar ao mapa com o castelo registrado. Filme: `filmes/castelo1-melhor.txt`. |
 
-### O que **não** foi provado
+### O que **não** foi provado na etapa 1
 - Que o Flash Player de verdade (ou o Ruffle do navegador) dá o mesmo resultado que o motor. A repetição exata
   vale para o motor. Pontos de risco: ordem de `for in` em `Dictionary` (usada em `Caller`), funções de `Math`.
 - Que 233 quadros é o ótimo do castelo 1. É o melhor de 482 tiros (soltar entre 30 e 62 quadros após lançar,
   lançamento em até 11 quadros de atraso, 8 sementes de sorteio). Só foi testado um tiro de tronco na primeira volta do braço.
 - A velocidade nos outros castelos. O castelo 1 tem 22 peças; a média dos 50 é 46 e o maior tem 96 (`fases.json`).
-- O trecho de menus até o "New Game" e entre castelos não foi otimizado (cliques a cada 40 quadros).
+- O trecho de menus não foi otimizado na etapa 1 (foi na etapa 2, a partir do "New Game").
 
 ## Como o jogo funciona (lido no código decompilado e conferido no motor)
 - 800x550, 40 quadros/s, ActionScript 3. Física "glaze" (`betz.physics.glaze`), 200 passos/s x 1,1 de velocidade,
@@ -142,6 +139,7 @@ python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
 - `TAS_RASTRO=1 motor ...` mostra quem pediu cada sorteio (`Math.random`).
 
 ## Arquivos
+- `ANDAMENTO.md` — história do projeto, problemas, lições e pendências.
 - `rapido/` — cópia da física (`fisica.rs`), das regras do jogo (`jogo.rs`), leitor do despejo (`carga.rs`) e busca (`busca.rs`).
 - `ferramentas/rota.py`, `roda.py`, `conferir.sh`, `decompilar.sh`, `materiais.py` — piloto, medição da roda e apoio.
 - `guia-estrategias.json` — análise do vídeo do guia enviada pelo usuário (hipóteses por castelo).
@@ -149,6 +147,7 @@ python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
 - `filmes/rota-completa.txt` — o filme final. `resultados/rota-conferida.json` e `tabela-castelos.md` — conferência e tempos.
 - `resultados/roda.json` — cliques para trocar de projétil; `resultados/rota-completa-piloto.json` — saída do piloto (planos por castelo).
 - `motor/` — programa em Rust; `ruffle.patch` é o remendo no Ruffle (relógio falso, leitura do estado, sorteio).
+- `filmes/ate-castelo5.txt` — do início até o mapa depois do castelo 5; ponto de partida do `roda.py`.
 - `filmes/castelo1-entrada.txt` — do início até o clique no castelo 1 (quadro 460; "New Game" no 260).
 - `filmes/castelo1-melhor.txt` — castelo 1 completo: R no 461, lança no 514, solta no 564, mapa 692, "Yes" 693.
 - `resultados/` — varreduras do castelo 1. `fases.json` — os 50 castelos. `guia-notas.md` — dicas do guia do DieselR8.

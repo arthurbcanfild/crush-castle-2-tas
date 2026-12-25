@@ -1,0 +1,42 @@
+221 espaco
+260 clique 150 256
+300 clique 700 510
+340 clique 700 510
+380 clique 640 425
+420 clique 360 400
+460 clique 331 318
+461 r
+514 espaco
+564 espaco
+692 clique 608 521
+693 clique 455 334
+694 clique 408 332
+695 r
+748 espaco
+758 espaco
+783 espaco
+786 espaco
+825 espaco
+988 clique 608 521
+989 clique 455 334
+992 clique 455 364
+993 r
+1046 espaco
+1093 espaco
+1167 clique 608 521
+1168 clique 455 334
+1169 clique 495 311
+1170 r
+1222 espaco
+1269 espaco
+1385 clique 608 521
+1386 clique 455 334
+1389 clique 486 226
+1390 r
+1443 espaco
+1486 espaco
+1515 espaco
+1522 espaco
+1574 espaco
+1673 clique 608 521
+1674 clique 455 334

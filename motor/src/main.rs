@@ -96,6 +96,13 @@ fn main() {
                     println!("{c:?}");
                 }
             }
+            // filhos=caminho[:níveis] lista o que há dentro de um objeto de tela, no fim (ex.: filhos=map:3)
+            for c in a.iter().filter_map(|x| x.strip_prefix("filhos=")) {
+                let (c, n) = c.split_once(':').map_or((c, 1), |(c, n)| (c, n.parse().unwrap()));
+                for l in ruffle_core::tas::filhos(&mut j.pl.lock().unwrap(), c, n) {
+                    println!("{l}");
+                }
+            }
             eprintln!("{} quadros em {:.2}s", j.quadro, t0.elapsed().as_secs_f64());
         }
         // buscar <prefixo.txt> ate=F0 limite=F1 par=4 : roda o prefixo até o quadro F0 e, para cada linha
@@ -160,6 +167,87 @@ fn main() {
             }
             let s = t0.elapsed().as_secs_f64();
             eprintln!("{n} tiros em {s:.1}s = {:.0} tiros/min com {par} processos", n as f64 * 60.0 / s);
+        }
+        "servir" => {
+            // motor <swf> servir [semente=S]: fica aberto e obedece a comandos lidos da entrada, um por linha.
+            //   ir Q [despejo=arq] | ações      avança o jogo principal até o quadro Q aplicando as ações
+            //   testar LIM [traco=arq] [despejo=Q:arq] | ações   faz o mesmo numa cópia (fork), que é jogada fora
+            //   filhos caminho:n                lista objetos de tela        num caminho   lê um número
+            // Cada resposta termina com uma linha contendo só um ponto.
+            use std::io::{BufRead, Write};
+            let mut j = Jogo::abrir(&a[1], op("semente", 0));
+            let fios = std::fs::read_dir("/proc/self/task").unwrap().count();
+            assert_eq!(fios, 1, "fork só é seguro com um fio");
+            fn andar(j: &mut Jogo, ate: u32, acoes: &[(u32, Acao)], traco: Option<&str>, desp: Option<(u32, &str)>) {
+                use std::io::Write;
+                let mut traco = traco.map(|f| std::io::BufWriter::new(std::fs::File::create(f).unwrap()));
+                let mut ant = j.estado();
+                let s = |e: &Estado| format!("{:?}", Estado { quadro_fase: 0.0, ..e.clone() });
+                while j.quadro < ate {
+                    let q1 = j.quadro + 1;
+                    for (_, x) in acoes.iter().filter(|(q, _)| *q == q1) {
+                        j.agir(*x);
+                    }
+                    j.passo();
+                    if let Some((q, f)) = desp && q == j.quadro {
+                        std::fs::write(f, ruffle_core::tas::despejo(&mut j.pl.lock().unwrap(), "game")).unwrap();
+                    }
+                    let e = j.estado();
+                    if let Some(t) = &mut traco {
+                        let cam = ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), ["game.world.cameraX", "game.world.cameraY", "game.world.cameraZoom"]);
+                        writeln!(t, "Q {} fase={} {} {} mortos={} tiros={} sorteio={:08x} cam={:?}", j.quadro, e.quadro_fase, e.partida, e.trabuco, e.mortos, e.tiros, j.sorteio(), cam).unwrap();
+                        for c in j.corpos() {
+                            writeln!(t, "{} {:016x} {:016x} {:016x} {:016x} {:016x} {:016x} {}", c.id, c.x.to_bits(), c.y.to_bits(), c.a.to_bits(), c.vx.to_bits(), c.vy.to_bits(), c.w.to_bits(), c.dorme as u8).unwrap();
+                        }
+                    }
+                    if s(&e) != s(&ant) || j.quadro == ate {
+                        println!("{} fase={} {}|{}|{} mortos={}/{} tiros={} sorteio={:08x}", j.quadro, e.quadro_fase, e.tela, e.partida, e.trabuco, e.mortos, e.total, e.tiros, j.sorteio());
+                    }
+                    ant = e;
+                }
+            }
+            for l in std::io::stdin().lock().lines() {
+                let l = l.unwrap();
+                let (cab, acoes) = l.split_once('|').unwrap_or((&l, ""));
+                let p: Vec<&str> = cab.split_whitespace().collect();
+                let txt = |n: &str| p.iter().find_map(|x| x.strip_prefix(&format!("{n}=")));
+                match p.first().copied().unwrap_or("") {
+                    "ir" => {
+                        let q: u32 = p[1].parse().unwrap();
+                        andar(&mut j, q, &ler_acoes(acoes), None, txt("despejo").map(|f| (q, f)));
+                    }
+                    "testar" => {
+                        std::io::stdout().flush().unwrap();
+                        if unsafe { libc::fork() } == 0 {
+                            let desp = txt("despejo").map(|v| v.split_once(':').unwrap()).map(|(q, f)| (q.parse().unwrap(), f));
+                            andar(&mut j, p[1].parse().unwrap(), &ler_acoes(acoes), txt("traco"), desp);
+                            for c in p.iter().filter_map(|x| x.strip_prefix("filhos=")) {
+                                let (c, n) = c.split_once(':').map_or((c, 1), |(c, n)| (c, n.parse().unwrap()));
+                                for l in ruffle_core::tas::filhos(&mut j.pl.lock().unwrap(), c, n) {
+                                    println!("{l}");
+                                }
+                            }
+                            for c in p.iter().filter_map(|x| x.strip_prefix("num=")) {
+                                println!("{c} = {}", ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), [c])[0]);
+                            }
+                            std::io::stdout().flush().unwrap();
+                            unsafe { libc::_exit(0) };
+                        }
+                        unsafe { libc::wait(std::ptr::null_mut()) };
+                    }
+                    "filhos" => {
+                        let (c, n) = p[1].split_once(':').map_or((p[1], 1), |(c, n)| (c, n.parse().unwrap()));
+                        for l in ruffle_core::tas::filhos(&mut j.pl.lock().unwrap(), c, n) {
+                            println!("{l}");
+                        }
+                    }
+                    "num" => println!("{} = {}", p[1], ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), [p[1]])[0]),
+                    "" => {}
+                    o => println!("comando desconhecido: {o}"),
+                }
+                println!(".");
+                std::io::stdout().flush().unwrap();
+            }
         }
         o => panic!("modo desconhecido: {o}"),
     }

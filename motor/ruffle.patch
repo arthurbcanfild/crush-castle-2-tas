@@ -110,16 +110,16 @@ index 5566a440..e1b99a0f 100644
      }
 diff --git a/core/src/tas.rs b/core/src/tas.rs
 new file mode 100644
-index 00000000..14de65ec
+index 00000000..a36b2807
 --- /dev/null
 +++ b/core/src/tas.rs
-@@ -0,0 +1,247 @@
+@@ -0,0 +1,279 @@
 +//! Acréscimo do projeto crush-castle-tas: relógio falso e leitura do estado do jogo.
 +use crate::avm2::property::Property;
 +use crate::avm2::{Activation, Object, TObject, Value};
 +use crate::context::UpdateContext;
 +use crate::string::AvmString;
-+use crate::display_object::{BoundsMode, TDisplayObject};
++use crate::display_object::{BoundsMode, DisplayObject, TDisplayObject, TDisplayObjectContainer};
 +use crate::player::Player;
 +use std::sync::atomic::{AtomicU32, Ordering};
 +
@@ -251,6 +251,38 @@ index 00000000..14de65ec
 +        Some([b.x_min.to_pixels(), b.y_min.to_pixels(), b.x_max.to_pixels(), b.y_max.to_pixels(), vis as u8 as f64])
 +    })
 +    .flatten()
++}
++
++/// Lista os filhos (até `prof` níveis) de um objeto de tela: nome, índice, retângulo na tela e se está visível.
++pub fn filhos(pl: &mut Player, c: &str, prof: u32) -> Vec<String> {
++    fn rec<'gc>(d: DisplayObject<'gc>, nome: String, vis: bool, prof: u32, saida: &mut Vec<String>) {
++        let Some(cont) = d.as_container() else { return };
++        for (i, f) in cont.iter_render_list().enumerate() {
++            let b = f.world_bounds(BoundsMode::Engine);
++            let v = vis && f.visible();
++            let n = format!("{nome}/{}:{}", i, f.name().map(|x| x.to_string()).unwrap_or_default());
++            saida.push(format!(
++                "{n} {:.1} {:.1} {:.1} {:.1} vis={}",
++                b.x_min.to_pixels(), b.y_min.to_pixels(), b.x_max.to_pixels(), b.y_max.to_pixels(), v as u8
++            ));
++            if prof > 1 {
++                rec(f, n, v, prof - 1, saida);
++            }
++        }
++    }
++    com_raiz(pl, |x, r| {
++        let mut saida = vec![];
++        if let Some(d) = caminho(x, r, c).and_then(|v| v.as_object()).and_then(|o| o.as_display_object()) {
++            let (mut vis, mut n) = (true, Some(d));
++            while let Some(o) = n {
++                vis &= o.visible();
++                n = o.parent();
++            }
++            rec(d, c.to_string(), vis, prof, &mut saida);
++        }
++        saida
++    })
++    .unwrap_or_default()
 +}
 +
 +/// Despejo do estado do castelo: um objeto por linha, `id Classe campo=valor ...`.

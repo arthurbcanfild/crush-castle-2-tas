@@ -1,0 +1,980 @@
+{
+  "jogo": "Crush the Castle 2 · Flash · Any%",
+  "run": {
+    "url": "https://www.youtube.com/watch?v=uqZPZFVBy1E",
+    "tempo_publicado": "9:31.020",
+    "tempo_ms": 571020,
+    "fonte": "Descrição do vídeo de DieselR8",
+    "conferencia_visual": false
+  },
+  "guia": "https://www.youtube.com/watch?v=6woGQaAKlgE",
+  "base": "Transcrição automática do guia. Não são observações da run cronometrada. Cada linha é uma hipótese para ordenar testes, sem limites obrigatórios.",
+  "leitura": [
+    "ordem_guia não é ID do jogo. A identificação vem da fala ou de uma descrição quando o autor não nomeia o castelo.",
+    "Uma salva tripla conta como um disparo. A sequência indica mudanças de arma. Repetições e alternativas estão nas observações.",
+    "de e ate indicam o intervalo a experimentar primeiro. ate nulo significa quantidade em aberto. Ambos nulos indicam que o guia não quantifica. Impacto nulo indica que o alvo não pôde ser localizado pela fala.",
+    "As falas de 15:20 e 15:33 foram agrupadas provisoriamente na entrada 15. O guia menciona 12 castelos na segunda região, a divisão adotada resulta em 11. Conferir com o mapa antes de associar IDs."
+  ],
+  "fontes_auxiliares": {
+    "regioes": "https://animalerienumerique.blogspot.com/2010_06_13_archive.html",
+    "total": "https://richardsgamereviews.blogspot.com/2011/01/"
+  },
+  "estrategias": [
+    {
+      "ordem_guia": 1,
+      "regiao": "Betsonian Island",
+      "castelo": "Triângulo de madeira",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "Tronco"
+      ],
+      "arma_inferida": true,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Triângulo de madeira. Comparar um impacto mais baixo com um no telhado.",
+      "observacoes": "O narrador prefere o tiro mais baixo. Manter os 232 quadros como referência do seu motor, com o mesmo início e fim de medição.",
+      "tempo_guia": "2:47",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=167s"
+    },
+    {
+      "ordem_guia": 2,
+      "regiao": "Betsonian Island",
+      "castelo": "First Day of Spring",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Tronco"
+      ],
+      "arma_inferida": true,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Extremidade superior da barra metálica, um pouco abaixo da quina.",
+      "observacoes": "Se tocar a borda, a barra cai mais devagar.",
+      "tempo_guia": "3:42",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=222s"
+    },
+    {
+      "ordem_guia": 3,
+      "regiao": "Betsonian Island",
+      "castelo": "King of the Hill",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 troncos"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Peça de madeira central entre os dois cômodos.",
+      "observacoes": "Tentar derrubar os dois lados com a mesma salva.",
+      "tempo_guia": "4:11",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=251s"
+    },
+    {
+      "ordem_guia": 4,
+      "regiao": "Betsonian Island",
+      "castelo": "Three Little Princes",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "3 troncos"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Baixo. Distribuir os três troncos pelos três cômodos.",
+      "observacoes": "Um tronco por cômodo é o resultado ideal.",
+      "tempo_guia": "4:59",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=299s"
+    },
+    {
+      "ordem_guia": 5,
+      "regiao": "Betsonian Island",
+      "castelo": "Desbloqueio da pedra",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "Pedra"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Centro. A pedra deve cair sobre um inimigo enquanto o castelo tomba para a direita.",
+      "observacoes": "Se acertar alto, antecipar uma segunda pedra no sobrevivente antes de a estrutura cair.",
+      "tempo_guia": "5:31",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=331s"
+    },
+    {
+      "ordem_guia": 6,
+      "regiao": "Betsonian Island",
+      "castelo": "Stone Ball",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "Pedra"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Buscar um ricochete forte que leve a pedra ao inimigo. A superfície não é identificada.",
+      "observacoes": "O guia recomenda potência máxima.",
+      "tempo_guia": "7:14",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=434s"
+    },
+    {
+      "ordem_guia": 7,
+      "regiao": "Betsonian Island",
+      "castelo": "Poste e triângulo",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 pedras"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 3,
+        "ate": 4,
+        "estimativa": false
+      },
+      "impacto": "Repetir em altura semelhante. Distribuir pedras entre inimigos de baixo e de cima. A tábua deve cair sobre outro.",
+      "observacoes": "Há uma solução de uma salva. Vale testar primeiro com o sorteio fixo.",
+      "tempo_guia": "9:14",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=554s"
+    },
+    {
+      "ordem_guia": 8,
+      "regiao": "Betsonian Island",
+      "castelo": "Great Tower",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 pedras"
+      ],
+      "arma_inferida": true,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": null,
+      "observacoes": "O segundo disparo é preventivo. Medir se antecipa a última morte.",
+      "tempo_guia": "10:29",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=629s"
+    },
+    {
+      "ordem_guia": 9,
+      "regiao": "Betsonian Island",
+      "castelo": "Outpost",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 pedras"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Grupo de inimigos. Conferir o cavaleiro da direita.",
+      "observacoes": "O guia volta às três pedras mesmo após liberar o ferro.",
+      "tempo_guia": "10:58",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=658s"
+    },
+    {
+      "ordem_guia": 10,
+      "regiao": "Betsonian Island",
+      "castelo": "Castelo distante",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 pedras"
+      ],
+      "arma_inferida": true,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Impacto baixo apesar do arco alto, por causa da distância.",
+      "observacoes": "A arma pode ter mudado após Outpost. Incluir ferro simples como opção de busca.",
+      "tempo_guia": "11:30",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=690s"
+    },
+    {
+      "ordem_guia": 11,
+      "regiao": "Betsonian Island",
+      "castelo": "Desbloqueio do ferro triplo",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Tábua de madeira que precisa quebrar para atingir os três inimigos.",
+      "observacoes": "Em geral dois caem primeiro. Tentar uma única salva se a tábua romper.",
+      "tempo_guia": "11:58",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=718s"
+    },
+    {
+      "ordem_guia": 12,
+      "regiao": "Betsonian Island",
+      "castelo": "Gaiolas dianteiras",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 3,
+        "ate": 4,
+        "estimativa": false
+      },
+      "impacto": "Atingir as gaiolas repetidamente.",
+      "observacoes": "Se metal e pedra cobrirem os inimigos do fundo, voltar ao estado inicial.",
+      "tempo_guia": "12:48",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=768s"
+    },
+    {
+      "ordem_guia": 13,
+      "regiao": "Betsonian Island",
+      "castelo": "Floating Plains",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": true,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Primeiro alto, depois baixo, no último inimigo.",
+      "observacoes": "Última fase da ilha na rota sugerida.",
+      "tempo_guia": "13:39",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=819s"
+    },
+    {
+      "ordem_guia": 14,
+      "regiao": "South Promontori",
+      "castelo": "Barris explosivos e rei",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "Bomba"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Barris explosivos. Usar bastante força.",
+      "observacoes": "Uma das duas opções iniciais. Não abrir a região com Highly Explosive.",
+      "tempo_guia": "14:21",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=861s"
+    },
+    {
+      "ordem_guia": 15,
+      "regiao": "South Promontori",
+      "castelo": "Dois inimigos distantes",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "Bomba"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Baixo, para atingir os dois inimigos. A peça não é nomeada.",
+      "observacoes": "Aos 15:33 pode começar outra fase. O conselho de mirar baixo e reiniciar se o inimigo distante sobreviver vem desse segundo trecho.",
+      "tempo_guia": "15:20",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=920s"
+    },
+    {
+      "ordem_guia": 16,
+      "regiao": "South Promontori",
+      "castelo": "Highly Explosive",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Alto o suficiente para atingir os dois da frente e os dois do fundo.",
+      "observacoes": "Comparar com um tiro baixo. O guia prefere ferro à bomba.",
+      "tempo_guia": "16:15",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=975s"
+    },
+    {
+      "ordem_guia": 17,
+      "regiao": "South Promontori",
+      "castelo": "Desbloqueio da bomba tripla",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 bombas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 3,
+        "estimativa": false
+      },
+      "impacto": "Baixo nos dois primeiros, depois mais alto, sem passar por cima.",
+      "observacoes": "Usar a terceira salva se necessário. Fazer este castelo e Junkyard Keeper antes dos dois seguintes.",
+      "tempo_guia": "17:43",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1063s"
+    },
+    {
+      "ordem_guia": 18,
+      "regiao": "South Promontori",
+      "castelo": "Junkyard Keeper",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bombas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 4,
+        "ate": 5,
+        "estimativa": false
+      },
+      "impacto": "Madeira que protege o único inimigo.",
+      "observacoes": "Testar antes um tiro bem baixo para a madeira penetrar no chão e prensar o inimigo contra a placa metálica. O guia relata variação entre tentativas.",
+      "tempo_guia": "18:26",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1106s"
+    },
+    {
+      "ordem_guia": 19,
+      "regiao": "South Promontori",
+      "castelo": "Three Little Princesses",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Baixo, na linha dos compartimentos.",
+      "observacoes": "Se a primeira salva passar alto, finalizar com a segunda.",
+      "tempo_guia": "19:47",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1187s"
+    },
+    {
+      "ordem_guia": 20,
+      "regiao": "South Promontori",
+      "castelo": "Parede móvel",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Empurrar a parede. Altura não indicada.",
+      "observacoes": "O narrador relata que o ferro desloca a parede mais rápido que as bombas.",
+      "tempo_guia": "20:54",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1254s"
+    },
+    {
+      "ordem_guia": 21,
+      "regiao": "South Promontori",
+      "castelo": "Beachfront Castle",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Ricochetear de uma seção para a outra. Peças não nomeadas.",
+      "observacoes": "Alternativa rápida e instável, empurrar a parte superior sobre o inimigo de baixo.",
+      "tempo_guia": "21:21",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1281s"
+    },
+    {
+      "ordem_guia": 22,
+      "regiao": "South Promontori",
+      "castelo": "Look Behind You",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Baixo, para atingir o cavaleiro rapidamente.",
+      "observacoes": "Opção mais estável, mover as pedras para prensar o cavaleiro contra a parede.",
+      "tempo_guia": "22:54",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1374s"
+    },
+    {
+      "ordem_guia": 23,
+      "regiao": "South Promontori",
+      "castelo": "Queda antes de Arrow Tower",
+      "identificacao": "descrição",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": true,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Baixo para matar no contato. Alto exige esperar a queda.",
+      "observacoes": "A legenda não nomeia a arma da variante rápida.",
+      "tempo_guia": "23:52",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1432s"
+    },
+    {
+      "ordem_guia": 24,
+      "regiao": "South Promontori",
+      "castelo": "Arrow Tower",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": null,
+        "ate": null,
+        "estimativa": false
+      },
+      "impacto": "Empurrar a torre sem atingir alto demais.",
+      "observacoes": "Se só o rei morrer, baixar a salva seguinte.",
+      "tempo_guia": "24:44",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1484s"
+    },
+    {
+      "ordem_guia": 25,
+      "regiao": "North Montis",
+      "castelo": "I Refuse",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "Bomba com paraquedas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Provocar a explosão em cadeia. Peça inicial não identificada.",
+      "observacoes": "Se passar alto, acionar o paraquedas sobre o alvo.",
+      "tempo_guia": "25:43",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1543s"
+    },
+    {
+      "ordem_guia": 26,
+      "regiao": "North Montis",
+      "castelo": "High Bridge",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Bomba com paraquedas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Queda rápida sobre a área que faz as duas estruturas tombarem.",
+      "observacoes": "Reduzir o tempo sob o paraquedas. Verificar se o inimigo entre as estruturas morreu.",
+      "tempo_guia": "26:43",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1603s"
+    },
+    {
+      "ordem_guia": 27,
+      "regiao": "North Montis",
+      "castelo": "Chain Reaction",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Bomba com paraquedas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Acionar sobre o meio da estrutura.",
+      "observacoes": "Só sair depois que os dois inimigos caírem. A explosão sozinha não confirma a vitória.",
+      "tempo_guia": "27:53",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1673s"
+    },
+    {
+      "ordem_guia": 28,
+      "regiao": "North Montis",
+      "castelo": "The Great Wall",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Bomba com paraquedas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Descer sobre os inimigos protegidos pela muralha.",
+      "observacoes": "Para tentar ganhar tempo, comparar ferro triplo baixo ou médio na muralha. Alto pode derrubar as peças na ordem errada.",
+      "tempo_guia": "28:44",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1724s"
+    },
+    {
+      "ordem_guia": 29,
+      "regiao": "North Montis",
+      "castelo": "From Above",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Bomba remota"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Uma bomba em cada abertura, sobre o mago e o bobo da corte.",
+      "observacoes": "Detonar as duas juntas. Alternativas do guia incluem 3–4 salvas de ferro ou bombas triplas repetidas.",
+      "tempo_guia": "30:47",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1847s"
+    },
+    {
+      "ordem_guia": 30,
+      "regiao": "North Montis",
+      "castelo": "Well Set Stone",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "Bomba com paraquedas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Dois impactos rápidos no meio, para os triângulos de madeira terminarem a queda.",
+      "observacoes": "O guia prefere o paraquedas pela precisão. Se errar o primeiro, reiniciar.",
+      "tempo_guia": "32:15",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=1935s"
+    },
+    {
+      "ordem_guia": 31,
+      "regiao": "North Montis",
+      "castelo": "Open the Hatch",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bombas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 4,
+        "estimativa": false
+      },
+      "impacto": "Meio e depois baixo. Se necessário, alto no terceiro e baixo no quarto.",
+      "observacoes": "Reavaliar os sobreviventes após cada salva.",
+      "tempo_guia": "34:17",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2057s"
+    },
+    {
+      "ordem_guia": 32,
+      "regiao": "North Montis",
+      "castelo": "Weak Foundation",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 3,
+        "estimativa": false
+      },
+      "impacto": "Derrubar a estrutura. Peça exata não descrita.",
+      "observacoes": "Comparar duas bombas remotas com detonação antecipada. O guia também menciona uma única remota entre duas peças.",
+      "tempo_guia": "35:08",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2108s"
+    },
+    {
+      "ordem_guia": 33,
+      "regiao": "Terra Magnus",
+      "castelo": "Remove Tab Before Use",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Incendiária"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Madeira que sustenta a estrutura. Evitar metal e pedra.",
+      "observacoes": "Esperar o fogo derrubar a estrutura.",
+      "tempo_guia": "37:07",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2227s"
+    },
+    {
+      "ordem_guia": 34,
+      "regiao": "Terra Magnus",
+      "castelo": "Fireproof Walls",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Incendiária"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Alto, no telhado esquerdo, central ou direito.",
+      "observacoes": "Comparar o tempo até a morte do rei nas três posições.",
+      "tempo_guia": "37:52",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2272s"
+    },
+    {
+      "ordem_guia": 35,
+      "regiao": "Terra Magnus",
+      "castelo": "Sacrifice",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Incendiária",
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Incendiária alta no barril e ferro na primeira torre.",
+      "observacoes": "Não esperar o fogo terminar para lançar o ferro. Comparar com a incendiária sozinha ou ferro na primeira torre e depois alto na segunda.",
+      "tempo_guia": "38:24",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2304s"
+    },
+    {
+      "ordem_guia": 36,
+      "regiao": "Terra Magnus",
+      "castelo": "Light the Fuse",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": false
+      },
+      "impacto": null,
+      "observacoes": "O guia aponta o local sem nomeá-lo. Telhado de madeira é o alvo da alternativa com fogo.",
+      "tempo_guia": "39:47",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2387s"
+    },
+    {
+      "ordem_guia": 37,
+      "regiao": "Terra Magnus",
+      "castelo": "Antenna",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Elétrica"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Topo do poste metálico, na antena.",
+      "observacoes": "Aguardar a morte da rainha. A eletrificação por si só é prematura.",
+      "tempo_guia": "40:43",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2443s"
+    },
+    {
+      "ordem_guia": 38,
+      "regiao": "Terra Magnus",
+      "castelo": "Power Station",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Elétrica"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": null,
+      "observacoes": "Se errar, reiniciar. O guia diz que o erro não deixa progresso útil.",
+      "tempo_guia": "41:31",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2491s"
+    },
+    {
+      "ordem_guia": 39,
+      "regiao": "Terra Magnus",
+      "castelo": "Electrical Problems",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 5,
+        "estimativa": false
+      },
+      "impacto": "Repetir salvas altas na estrutura.",
+      "observacoes": "A alternativa usa fogo no poste de madeira e depois eletricidade no metal exposto.",
+      "tempo_guia": "41:55",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2515s"
+    },
+    {
+      "ordem_guia": 40,
+      "regiao": "Terra Magnus",
+      "castelo": "Broken Circuit",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Tronco",
+        "Elétrica"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Empurrar a barra de metal com o tronco até encostar na barra ligada ao mago. Depois eletrificar.",
+      "observacoes": "Se o circuito já fechou, repetir só a elétrica. Reiniciar desfaz o contato.",
+      "tempo_guia": "43:15",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2595s"
+    },
+    {
+      "ordem_guia": 41,
+      "regiao": "Terra Magnus",
+      "castelo": "Iron Temple",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Gelo",
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 2,
+        "estimativa": true
+      },
+      "impacto": "Congelar e atingir com ferro a parte inferior congelada.",
+      "observacoes": "Priorizar o colapso pela base.",
+      "tempo_guia": "45:00",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2700s"
+    },
+    {
+      "ordem_guia": 42,
+      "regiao": "Terra Magnus",
+      "castelo": "Precarious",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Gelo",
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 3,
+        "estimativa": true
+      },
+      "impacto": "Gelo logo atrás da barra, depois ferro baixo.",
+      "observacoes": "Se o gelo passar alto, repetir. Uma segunda salva de ferro pode finalizar.",
+      "tempo_guia": "45:43",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2743s"
+    },
+    {
+      "ordem_guia": 43,
+      "regiao": "Terra Magnus",
+      "castelo": "Deep Within",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Gelo",
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": null,
+        "estimativa": true
+      },
+      "impacto": "Congelar toda a seção de barras antes de usar ferro contra o mago.",
+      "observacoes": "Se apenas três barras congelarem e as adjacentes ficarem intactas, repetir gelo. Preservar o estado e insistir com ferro após congelar.",
+      "tempo_guia": "46:31",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2791s"
+    },
+    {
+      "ordem_guia": 44,
+      "regiao": "Terra Magnus",
+      "castelo": "Thick Walls",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": 3,
+        "estimativa": false
+      },
+      "impacto": null,
+      "observacoes": "Encerrar a região com ferro. Não gastar tiro de gelo.",
+      "tempo_guia": "48:18",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2898s"
+    },
+    {
+      "ordem_guia": 45,
+      "regiao": "Conalopolis",
+      "castelo": "Solid City",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Ácido"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Passar sobre a primeira parede e acertar a junção dos dois segmentos seguintes.",
+      "observacoes": "Começar por este castelo para liberar ácido. Se atingir só um segmento, buscar o outro.",
+      "tempo_guia": "48:57",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=2937s"
+    },
+    {
+      "ordem_guia": 46,
+      "regiao": "Conalopolis",
+      "castelo": "Bomb Shelter",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Ácido"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": "Madeira que conduz o ácido às duas peças metálicas. As gaiolas devem cair sobre o rei.",
+      "observacoes": "Se o rei sobreviver, detonar uma remota perto dele. Outra sequência é gelo e depois três troncos.",
+      "tempo_guia": "50:23",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=3023s"
+    },
+    {
+      "ordem_guia": 47,
+      "regiao": "Conalopolis",
+      "castelo": "Sewer Rats",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "Ácido"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": null,
+        "estimativa": true
+      },
+      "impacto": "Telhado central.",
+      "observacoes": "Se houver demora no desabamento, testar bombas triplas após o ácido.",
+      "tempo_guia": "51:30",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=3090s"
+    },
+    {
+      "ordem_guia": 48,
+      "regiao": "Conalopolis",
+      "castelo": "Ballet Palace",
+      "identificacao": "nome incerto",
+      "sequencia_principal": [
+        "Ácido"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 1,
+        "estimativa": true
+      },
+      "impacto": "Evitar o inimigo e o telhado na trajetória baixa. O guia aponta dois locais sem nomear as peças.",
+      "observacoes": "Testar os dois lados desse obstáculo. O alvo mais rápido tem pouca margem de erro.",
+      "tempo_guia": "52:48",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=3168s"
+    },
+    {
+      "ordem_guia": 49,
+      "regiao": "Conalopolis",
+      "castelo": "Castle Conalopolis",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "Ácido",
+        "3 bombas"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 2,
+        "ate": null,
+        "estimativa": true
+      },
+      "impacto": "Ácido em arco muito alto. Direcionar as primeiras bombas à torre.",
+      "observacoes": "Continuar com bombas triplas até a última morte.",
+      "tempo_guia": "53:46",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=3226s"
+    },
+    {
+      "ordem_guia": 50,
+      "regiao": "Conalopolis",
+      "castelo": "Ballroom Dance",
+      "identificacao": "nome do guia",
+      "sequencia_principal": [
+        "3 bolas de ferro"
+      ],
+      "arma_inferida": false,
+      "tiros_sugeridos": {
+        "de": 1,
+        "ate": 2,
+        "estimativa": false
+      },
+      "impacto": null,
+      "observacoes": "Uma salva costuma bastar. Repetir se houver sobrevivente.",
+      "tempo_guia": "54:39",
+      "link_guia": "https://www.youtube.com/watch?v=6woGQaAKlgE&t=3279s"
+    }
+  ]
+}

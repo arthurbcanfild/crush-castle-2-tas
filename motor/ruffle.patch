@@ -23,6 +23,37 @@ index bcbc1e73..86e96b60 100644
  }
  
  /// Implements `flash.utils.setInterval`
+diff --git a/core/src/avm2/globals/math.rs b/core/src/avm2/globals/math.rs
+index b423a4e0..84642700 100644
+--- a/core/src/avm2/globals/math.rs
++++ b/core/src/avm2/globals/math.rs
+@@ -151,6 +151,10 @@ pub fn random<'gc>(
+     // See https://github.com/adobe/avmplus/blob/858d034a3bd3a54d9b70909386435cf4aec81d21/core/MathUtils.cpp#L1731C24-L1731C44
+     // This generated a restricted set of 'f64' values, which some SWFs implicitly rely on.
+     const MAX_VAL: u32 = 0x7FFFFFFF;
++    // crush-castle-tas: TAS_RASTRO=1 mostra quem pediu cada sorteio.
++    if crate::tas::rastro() {
++        eprintln!("SORTEIO t={}ms{}", crate::tas::relogio(), activation.avm2().capture_call_stack());
++    }
+     let rand = activation
+         .context
+         .rng
+diff --git a/core/src/avm2/script.rs b/core/src/avm2/script.rs
+index c723bc4d..fb1a6acd 100644
+--- a/core/src/avm2/script.rs
++++ b/core/src/avm2/script.rs
+@@ -665,6 +665,11 @@ impl<'gc> Script<'gc> {
+     /// If the script has not yet been initialized, this will initialize it on
+     /// the same stack.
+     #[inline]
++    /// crush-castle-tas: diz se o script já rodou, sem fazê-lo rodar.
++    pub fn tas_iniciado(self) -> bool {
++        self.0.initialized.get()
++    }
++
+     pub fn globals(self, context: &mut UpdateContext<'gc>) -> Result<Object<'gc>, Error<'gc>> {
+         if !self.0.initialized.get() {
+             self.0.initialized.set(true);
 diff --git a/core/src/avm_rng.rs b/core/src/avm_rng.rs
 index cee7f19b..5b54f17d 100644
 --- a/core/src/avm_rng.rs
@@ -79,10 +110,10 @@ index 5566a440..e1b99a0f 100644
      }
 diff --git a/core/src/tas.rs b/core/src/tas.rs
 new file mode 100644
-index 00000000..ba6c711c
+index 00000000..14de65ec
 --- /dev/null
 +++ b/core/src/tas.rs
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,247 @@
 +//! Acréscimo do projeto crush-castle-tas: relógio falso e leitura do estado do jogo.
 +use crate::avm2::property::Property;
 +use crate::avm2::{Activation, Object, TObject, Value};
@@ -96,6 +127,12 @@ index 00000000..ba6c711c
 +pub static RELOGIO_MS: AtomicU32 = AtomicU32::new(0);
 +pub fn relogio() -> u32 {
 +    RELOGIO_MS.load(Ordering::Relaxed)
++}
++
++/// Verdadeiro se a variável de ambiente TAS_RASTRO estiver definida (lida uma vez).
++pub fn rastro() -> bool {
++    static R: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *R.get_or_init(|| std::env::var_os("TAS_RASTRO").is_some())
 +}
 +
 +#[derive(Clone, Debug, PartialEq)]
@@ -214,4 +251,113 @@ index 00000000..ba6c711c
 +        Some([b.x_min.to_pixels(), b.y_min.to_pixels(), b.x_max.to_pixels(), b.y_max.to_pixels(), vis as u8 as f64])
 +    })
 +    .flatten()
++}
++
++/// Despejo do estado do castelo: um objeto por linha, `id Classe campo=valor ...`.
++/// Valores: n<bits f64 em hexa>, i<inteiro>, t/f, s<texto>, - (nulo), @<id> (objeto despejado),
++/// ?Classe (objeto não seguido). Vetores e Arrays saem como `id [] v v v`.
++pub fn despejo(pl: &mut Player, inicio: &str) -> String {
++    com_raiz(pl, |x, r| match caminho(x, r, inicio) {
++        Some(Value::Object(o)) => {
++            // As variáveis de classe que guardam listas de objetos reaproveitados (e os sorteios das partículas).
++            let mut extra: Vec<(String, Value<'_>)> = vec![];
++            let dom = x.library.library_for_movie_mut(x.root_swf.clone()).avm2_domain();
++            let mut act = Activation::from_nothing(x);
++            for (classe, campo_) in [
++                ("betz.physics.glaze.dynamics::Contact", "contactPool"),
++                ("betz.physics.glaze.dynamics::Arbiter", "arbiterPool"),
++                ("betz.physics.glaze.dynamics::BodyContact", "bodyContactPool"),
++                ("betz.physics.glaze.dynamics::RigidBody", "nextBodyID"),
++                ("betz.physics.glaze.collision.shapes::GeometricShape", "nextShapeID"),
++                ("betz.polytween.common::Random", "seed"),
++                ("betz.polytween::ParticleEngine", "_seedCntr"),
++                ("betz.polytween::ParticleEngine", "_lastTime"),
++                ("betz.polytween::ParticleEngine", "_fixedElapsed"),
++                ("betz.polytween::ParticleEngine", "_cntr"),
++                ("betz.polytween::ParticleEngine", "_ticks"),
++                ("betz.polytween::ParticleEngine", "_fixedDt"),
++                ("betz.polytween::ParticleEngine", "_pauseTime"),
++                ("core::Game", "curProjectileIndex"),
++            ] {
++                let nome = AvmString::new_utf8(act.gc(), classe);
++                let q = crate::avm2::QName::from_qualified_name(nome, act.context);
++                // Ler uma classe que ainda não rodou a faria rodar (e gastar sorteios): nesse caso só avisa.
++                match dom.get_defining_script(&q.into()) {
++                    Some((_, script)) if script.tas_iniciado() => {
++                        if let Ok(Value::Object(c)) = dom.get_defined_value(&mut act, q)
++                            && let Some(v) = campo(c, campo_)
++                        {
++                            extra.push((format!("{}.{campo_}", classe.rsplit(':').next().unwrap()), v));
++                        }
++                    }
++                    _ => extra.push((format!("{}.{campo_}", classe.rsplit(':').next().unwrap()), Value::Undefined)),
++                }
++            }
++            extra.push(("sorteio".into(), Value::Number(act.context.rng.u_value as f64)));
++            despejar(o, extra)
++        }
++        _ => String::new(),
++    })
++    .unwrap_or_default()
++}
++fn valor<'gc>(v: Value<'gc>, ids: &mut Vec<Object<'gc>>) -> String {
++    const SEGUE: &[&str] = &[
++        "Game", "BruteForceSpace", "RigidBody", "GameBlock", "Character", "Projectile", "Polygon", "Circle",
++        "Segment", "Vector2D", "Axis", "AABB", "Material", "PinJoint", "Trebuchet", "FSM", "CameraSprite",
++        "Arbiter", "Contact", "ArbiterProxy", "BodyContact", "ForceEffect", "CastleCode", "Rectangle", "Point",
++    ];
++    match v {
++        Value::Number(n) => format!("n{:016x}", n.to_bits()),
++        Value::Integer(n) => format!("i{n}"),
++        Value::Bool(b) => (if b { "t" } else { "f" }).into(),
++        Value::String(t) => format!("s{}", t.to_string().replace('%', "%25").replace(' ', "%20").replace('\n', "%0A")),
++        Value::Object(p) => {
++            let nome = p.instance_class().name().local_name().to_string();
++            let lista = p.as_vector_storage().is_some() || p.as_array_storage().is_some();
++            if lista || SEGUE.contains(&nome.as_str()) {
++                let k = ids.iter().position(|q| Object::ptr_eq(*q, p)).unwrap_or_else(|| {
++                    ids.push(p);
++                    ids.len() - 1
++                });
++                format!("@{k}")
++            } else {
++                format!("?{nome}")
++            }
++        }
++        _ => "-".into(),
++    }
++}
++fn despejar<'gc>(o0: Object<'gc>, extra: Vec<(String, Value<'gc>)>) -> String {
++    let mut ids: Vec<Object<'gc>> = vec![o0];
++    let mut s = String::from("E estaticos");
++    for (n, v) in extra {
++        s += &format!(" {n}={}", valor(v, &mut ids));
++    }
++    s.push('\n');
++    let mut i = 0;
++    while i < ids.len() {
++        let o = ids[i];
++        let vs: Option<Vec<Value<'gc>>> = if let Some(v) = o.as_vector_storage() {
++            Some(v.iter().collect())
++        } else {
++            o.as_array_storage().map(|v| v.iter().map(|e| e.unwrap_or(Value::Null)).collect())
++        };
++        if let Some(vs) = vs {
++            s += &format!("{i} []");
++            for e in vs {
++                s += " ";
++                s += &valor(e, &mut ids);
++            }
++        } else {
++            s += &format!("{i} {}", o.instance_class().name().local_name());
++            for (n, _, p) in o.vtable().resolved_traits().iter() {
++                if let Property::Slot { slot_id } | Property::ConstSlot { slot_id } = p {
++                    s += &format!(" {}={}", n, valor(o.get_slot(*slot_id), &mut ids));
++                }
++            }
++        }
++        s.push('\n');
++        i += 1;
++    }
++    s
 +}

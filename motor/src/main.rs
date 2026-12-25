@@ -44,12 +44,32 @@ fn main() {
             let (ate, cada) = (op("ate", 1000) as u32, op("cada", 0) as u32);
             let mut ant = Estado::default();
             let t0 = std::time::Instant::now();
+            // despejo=Q:arquivo grava o estado completo do castelo ao fim do quadro Q;
+            // traco=arquivo grava, a cada quadro, todos os corpos com todos os bits (para comparar com o rápido).
+            let txt = |n: &str| a.iter().find_map(|x| x.strip_prefix(&format!("{n}=")).map(str::to_string));
+            let desp = txt("despejo").map(|v| {
+                let (q, f) = v.split_once(':').unwrap();
+                (q.parse::<u32>().unwrap(), f.to_string())
+            });
+            let mut traco = txt("traco").map(|f| std::io::BufWriter::new(std::fs::File::create(f).unwrap()));
             while j.quadro < ate {
                 let q1 = j.quadro + 1;
                 for (_, x) in filme.iter().filter(|(q, _)| *q == q1) {
                     j.agir(*x);
                 }
                 j.passo();
+                if let Some((q, f)) = &desp && *q == j.quadro {
+                    std::fs::write(f, ruffle_core::tas::despejo(&mut j.pl.lock().unwrap(), "game")).unwrap();
+                }
+                if let Some(t) = &mut traco {
+                    use std::io::Write;
+                    let e = j.estado();
+                    let cam = ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), ["game.world.cameraX", "game.world.cameraY", "game.world.cameraZoom"]);
+                    writeln!(t, "Q {} fase={} {} {} mortos={} tiros={} sorteio={:08x} cam={:?}", j.quadro, e.quadro_fase, e.partida, e.trabuco, e.mortos, e.tiros, j.sorteio(), cam).unwrap();
+                    for c in j.corpos() {
+                        writeln!(t, "{} {:016x} {:016x} {:016x} {:016x} {:016x} {:016x} {}", c.id, c.x.to_bits(), c.y.to_bits(), c.a.to_bits(), c.vx.to_bits(), c.vy.to_bits(), c.w.to_bits(), c.dorme as u8).unwrap();
+                    }
+                }
                 let e = j.estado();
                 let s = |e: &Estado| format!("{:?}", Estado { quadro_fase: 0.0, ..e.clone() });
                 let muda = s(&e) != s(&ant);

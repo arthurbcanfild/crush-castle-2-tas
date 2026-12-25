@@ -25,6 +25,7 @@ Diferença: 218,0 s a menos.
 | Troca de projétil | Cliques medidos no motor (`ferramentas/roda.py` → `resultados/roda.json`): logo depois do R a troca pega entre 61 e 69 quadros; no meio do castelo, o piloto mede o atraso com tiros de teste. Houve troca em 15 castelos; em 5 deles há troca entre o 1º e o 2º tiro (gelo → 3 ferros ou 3 bombas). |
 | Abertura curta | Do "New Game" ao 1º castelo em 7 quadros (o piloto usava 200): cliques nos quadros 261, 262 (história), 263 (região) e 267 (castelo). O resto do filme foi adiantado em 193 quadros e conferido inteiro. |
 | Saída dos castelos | Clique no botão do mapa no quadro do fim e "Yes" no seguinte; o castelo seguinte é clicado 1 quadro depois (3 ou 4 quando abre província nova). |
+| Vídeo | `motor gravar` desenha de verdade (Ruffle + Vulkan em software) e gravou o filme inteiro: 14.245 quadros, 356,1 s a 40 qps, 800x550, sem som. Durante a gravação os 50 castelos terminaram nos mesmos quadros do motor sem tela e a tela final foi `main_end`. O vídeo (56 MB) **não está no git** por causa do tamanho; foi entregue na conversa e pode ser refeito com os comandos abaixo. |
 
 ### O que **não** foi provado
 - Que o Flash Player de verdade dá o mesmo resultado que o Ruffle (motor). O filme vale para o Ruffle 0.8.0 com
@@ -124,7 +125,18 @@ $R comparar saida/d.txt saida/t.txt filmes/castelo1-melhor.txt de=461
 # busca: 1 ou mais tiros, com corte pelo melhor tempo
 $R buscar saida/d.txt q0=461 l=6 tiros=2 feixe=6 [troca=P:Q] [corte=Q]
 # piloto da rota inteira (de=N retoma do castelo N usando saida/rota/rota.json):
-python3 ferramentas/rota.py [de=N] [ate=N] [buscar="l=6 tiros=2 feixe=6 mostrar=6"] [trocas=7,5,6,3]
+python3 ferramentas/rota.py [de=N] [ate=N] [buscar="l=6 tiros=2 feixe=6 mostrar=6"] [trocas=7,5,6,3] [seqs=13>5,13>7] [esperar=1]
+#   seqs=13>5: testa também gelo no 1º tiro e 3 ferros no 2º (troca no meio do castelo)
+#   esperar=1: se um castelo não sai, espera novas opções em saida/rota/tentar.txt em vez de parar
+# a rota final foi feita assim: castelos 1-25 sem trocas; 26-42 com as trocas padrão; 43-50 com seqs=13>5,13>7 trocas=7,5,3,13
+# monta o filme final (abertura curta) e confere tudo do zero no motor:
+python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
+```
+```
+# vídeo (precisa de um Vulkan; em máquina sem placa: apt-get install -y mesa-vulkan-drivers libvulkan1)
+(cd motor && CARGO_TARGET_DIR=/home/user/alvo-video cargo build --release --features video)
+/home/user/alvo-video/release/motor swf/a.swf gravar filmes/rota-completa.txt de=215 ate=14459 2> saida/video/gravar.log \
+  | ffmpeg -y -f rawvideo -pix_fmt rgba -s 800x550 -r 40 -i - -c:v libx264 -crf 24 -pix_fmt yuv420p -vf pad=800:552:0:0 saida/video/tas-completo.mp4
 ```
 - `motor ... servir` fica aberto recebendo comandos (`ir`, `testar`, `filhos`, `num`, `txt`); é o que o piloto usa.
 - `TAS_RASTRO=1 motor ...` mostra quem pediu cada sorteio (`Math.random`).
@@ -133,20 +145,18 @@ python3 ferramentas/rota.py [de=N] [ate=N] [buscar="l=6 tiros=2 feixe=6 mostrar=
 - `rapido/` — cópia da física (`fisica.rs`), das regras do jogo (`jogo.rs`), leitor do despejo (`carga.rs`) e busca (`busca.rs`).
 - `ferramentas/rota.py`, `roda.py`, `conferir.sh`, `decompilar.sh`, `materiais.py` — piloto, medição da roda e apoio.
 - `guia-estrategias.json` — análise do vídeo do guia enviada pelo usuário (hipóteses por castelo).
-- `resultados/roda.json` — cliques para trocar de projétil; `resultados/rota-parcial.json` — filme e tempos já obtidos.
+- `ferramentas/final.py` — monta o filme final com a abertura curta e confere no motor.
+- `filmes/rota-completa.txt` — o filme final. `resultados/rota-conferida.json` e `tabela-castelos.md` — conferência e tempos.
+- `resultados/roda.json` — cliques para trocar de projétil; `resultados/rota-completa-piloto.json` — saída do piloto (planos por castelo).
 - `motor/` — programa em Rust; `ruffle.patch` é o remendo no Ruffle (relógio falso, leitura do estado, sorteio).
 - `filmes/castelo1-entrada.txt` — do início até o clique no castelo 1 (quadro 460; "New Game" no 260).
 - `filmes/castelo1-melhor.txt` — castelo 1 completo: R no 461, lança no 514, solta no 564, mapa 692, "Yes" 693.
 - `resultados/` — varreduras do castelo 1. `fases.json` — os 50 castelos. `guia-notas.md` — dicas do guia do DieselR8.
 
-## Proposta para a etapa 2
-1. **Copiar a física para Rust** (como no haxball-bot). Motivo: 57 tiros/min no castelo mais leve; os outros têm em
-   média o dobro de peças, vários projéteis e mais de um tiro. Uma busca séria (milhares de tiros por castelo) levaria
-   dias. A cópia nativa deve render 100 vezes mais (estimativa, não medida). O motor fica como juiz: todo tiro
-   achado na cópia é conferido nele, quadro a quadro, pela `digital`.
-2. Buscar os 50 castelos na ordem da run, levando o estado do sorteio de um para o outro.
-3. Menus e transições: mapa, ordem dos castelos, janelas de personagem novo, troca de projétil.
-4. Conferir o filme final no Ruffle do navegador (ou Flash Player) e gravar o vídeo.
+## Próximos passos possíveis (nada disto foi feito)
+- Refazer os castelos 1 a 25 testando troca de projétil (o piloto só passou a testar do 26 em diante).
+- Busca mais larga: mais quadros de lançamento, 3 tiros, mais projéteis e sequências (ácido → bombas, raio → ferro).
+- Conferir o filme num Flash Player de verdade (fora da nuvem).
 
 ## Vídeos indicados pelo usuário (YouTube bloqueado na nuvem)
 - Guia: https://youtu.be/6woGQaAKlgE (55:40; resumo em `guia-notas.md`)

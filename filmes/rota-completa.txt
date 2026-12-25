@@ -1,0 +1,434 @@
+221 espaco
+260 clique 150 256
+261 clique 700 510
+262 clique 700 510
+263 clique 360 400
+267 clique 334 314
+268 r
+321 espaco
+371 espaco
+499 clique 608 521
+500 clique 455 334
+501 clique 408 332
+502 r
+555 espaco
+565 espaco
+590 espaco
+593 espaco
+632 espaco
+795 clique 608 521
+796 clique 455 334
+799 clique 455 364
+800 r
+853 espaco
+900 espaco
+974 clique 608 521
+975 clique 455 334
+976 clique 495 311
+977 r
+1029 espaco
+1076 espaco
+1192 clique 608 521
+1193 clique 455 334
+1196 clique 486 226
+1197 r
+1250 espaco
+1293 espaco
+1322 espaco
+1329 espaco
+1381 espaco
+1480 clique 608 521
+1481 clique 455 334
+1482 clique 522 176
+1483 r
+1535 espaco
+1572 espaco
+1911 clique 608 521
+1912 clique 455 334
+1915 clique 391 133
+1916 r
+1971 espaco
+2016 espaco
+2153 clique 608 521
+2154 clique 455 334
+2155 clique 427 174
+2156 r
+2208 espaco
+2246 espaco
+2275 espaco
+2282 espaco
+2329 espaco
+2436 clique 608 521
+2437 clique 455 334
+2440 clique 360 193
+2441 r
+2496 espaco
+2541 espaco
+2671 clique 608 521
+2672 clique 455 334
+2673 clique 274 183
+2674 r
+2728 espaco
+2774 espaco
+2889 clique 608 521
+2890 clique 455 334
+2892 clique 416 231
+2893 r
+2945 espaco
+2992 espaco
+3052 clique 608 521
+3053 clique 455 334
+3054 clique 381 281
+3055 r
+3109 espaco
+3156 espaco
+3185 espaco
+3187 espaco
+3233 espaco
+3354 clique 608 521
+3355 clique 455 334
+3356 clique 339 245
+3357 r
+3409 espaco
+3456 espaco
+3589 clique 608 521
+3590 clique 455 334
+3591 clique 186 320
+3594 clique 434 310
+3595 r
+3647 espaco
+3695 espaco
+3724 espaco
+3731 espaco
+3749 espaco
+3854 clique 608 521
+3855 clique 455 334
+3856 clique 386 385
+3857 r
+3909 espaco
+3952 espaco
+4092 clique 608 521
+4093 clique 455 334
+4094 clique 353 294
+4095 r
+4148 espaco
+4191 espaco
+4307 clique 608 521
+4308 clique 455 334
+4311 clique 338 161
+4312 r
+4364 espaco
+4374 espaco
+4398 espaco
+4400 espaco
+4437 espaco
+4603 clique 608 521
+4604 clique 455 334
+4605 clique 460 248
+4606 r
+4658 espaco
+4704 espaco
+4733 espaco
+4740 espaco
+4788 espaco
+4859 clique 608 521
+4860 clique 455 334
+4861 clique 365 207
+4862 r
+4916 espaco
+4963 espaco
+5081 clique 608 521
+5082 clique 455 334
+5083 clique 434 184
+5084 r
+5137 espaco
+5188 espaco
+5271 clique 608 521
+5272 clique 455 334
+5275 clique 262 112
+5276 r
+5329 espaco
+5376 espaco
+5405 espaco
+5408 espaco
+5453 espaco
+5602 clique 608 521
+5603 clique 455 334
+5604 clique 316 101
+5605 r
+5657 espaco
+5704 espaco
+5733 espaco
+5735 espaco
+5788 espaco
+5829 clique 608 521
+5830 clique 455 334
+5831 clique 492 93
+5832 r
+5884 espaco
+5930 espaco
+5959 espaco
+5964 espaco
+6011 espaco
+6290 clique 608 521
+6291 clique 455 334
+6292 clique 416 115
+6293 r
+6345 espaco
+6388 espaco
+6417 espaco
+6420 espaco
+6465 espaco
+6692 clique 608 521
+6693 clique 455 334
+6694 clique 210 146
+6697 clique 281 234
+6698 r
+6750 espaco
+6788 espaco
+6974 clique 608 521
+6975 clique 455 334
+6976 clique 347 259
+6977 r
+7037 clique 341 520
+7040 clique 351 474
+7042 espaco
+7085 espaco
+7114 espaco
+7117 espaco
+7165 espaco
+7220 clique 608 521
+7221 clique 455 334
+7222 clique 320 177
+7223 r
+7283 clique 473 520
+7286 clique 467 485
+7289 espaco
+7328 espaco
+7357 espaco
+7360 espaco
+7407 espaco
+7497 clique 608 521
+7498 clique 455 334
+7499 clique 224 295
+7500 r
+7552 espaco
+7598 espaco
+7664 clique 608 521
+7665 clique 455 334
+7668 clique 446 197
+7669 r
+7729 clique 341 520
+7732 clique 351 474
+7732 espaco
+7778 espaco
+7807 espaco
+7812 espaco
+7860 espaco
+7950 clique 608 521
+7951 clique 455 334
+7952 clique 544 286
+7953 r
+8008 espaco
+8057 espaco
+8086 espaco
+8088 espaco
+8136 espaco
+8192 clique 608 521
+8193 clique 455 334
+8194 clique 464 264
+8195 r
+8249 espaco
+8297 espaco
+8326 espaco
+8328 espaco
+8376 espaco
+8436 clique 608 521
+8437 clique 455 334
+8438 clique 493 143
+8439 r
+8499 clique 473 520
+8503 clique 473 477
+8506 espaco
+8544 espaco
+8573 espaco
+8576 espaco
+8625 espaco
+8749 clique 608 521
+8750 clique 455 334
+8751 clique 516 183
+8754 clique 291 248
+8755 r
+8815 clique 473 520
+8824 clique 472 484
+8825 espaco
+8874 espaco
+9000 clique 608 521
+9001 clique 455 334
+9002 clique 152 124
+9003 r
+9063 clique 341 520
+9068 clique 349 550
+9068 espaco
+9118 espaco
+9513 clique 608 521
+9514 clique 455 334
+9515 clique 358 170
+9516 r
+9576 clique 473 520
+9585 clique 472 484
+9585 espaco
+9630 espaco
+9659 espaco
+9663 espaco
+9711 espaco
+9768 clique 608 521
+9769 clique 455 334
+9770 clique 452 124
+9771 r
+9826 espaco
+9872 espaco
+9901 espaco
+9908 espaco
+9955 espaco
+10144 clique 608 521
+10145 clique 455 334
+10147 clique 442 382
+10148 r
+10200 espaco
+10238 espaco
+10415 clique 608 521
+10416 clique 455 334
+10417 clique 350 441
+10418 r
+10471 espaco
+10523 espaco
+10603 clique 608 521
+10604 clique 455 334
+10605 clique 287 356
+10606 r
+10659 espaco
+10703 espaco
+10813 clique 608 521
+10814 clique 455 334
+10815 clique 398 299
+10816 r
+10876 clique 341 520
+10882 clique 339 483
+10887 espaco
+10930 espaco
+10959 espaco
+10963 espaco
+11008 espaco
+11076 clique 608 521
+11077 clique 455 334
+11080 clique 669 395
+11081 r
+11141 clique 473 520
+11147 clique 472 474
+11148 espaco
+11197 espaco
+11226 espaco
+11228 espaco
+11278 espaco
+11333 clique 608 521
+11334 clique 455 334
+11335 clique 503 271
+11336 r
+11396 clique 473 520
+11400 clique 473 477
+11401 espaco
+11447 espaco
+11476 espaco
+11478 espaco
+11525 espaco
+11579 clique 608 521
+11580 clique 455 334
+11581 clique 590 300
+11582 r
+11642 clique 473 520
+11648 clique 464 471
+11650 espaco
+11696 espaco
+11725 espaco
+11745 clique 341 520
+11751 clique 339 483
+11753 espaco
+11802 espaco
+12048 clique 608 521
+12049 clique 455 334
+12050 clique 556 165
+12051 r
+12103 espaco
+12141 espaco
+12170 espaco
+12175 espaco
+12220 espaco
+12341 clique 608 521
+12342 clique 455 334
+12343 clique 580 347
+12346 clique 398 412
+12347 r
+12410 clique 401 449
+12410 espaco
+12456 espaco
+12485 espaco
+12505 clique 473 520
+12514 clique 472 484
+12514 espaco
+12561 espaco
+12640 clique 608 521
+12641 clique 455 334
+12642 clique 476 373
+12643 r
+12703 clique 341 520
+12706 clique 340 542
+12710 espaco
+12747 espaco
+12776 espaco
+12796 clique 473 520
+12805 clique 472 484
+12809 espaco
+12856 espaco
+12956 clique 608 521
+12957 clique 455 334
+12958 clique 398 321
+12959 r
+13014 espaco
+13052 espaco
+13081 espaco
+13085 espaco
+13127 espaco
+13362 clique 608 521
+13363 clique 455 334
+13364 clique 424 128
+13365 r
+13425 clique 341 520
+13428 clique 340 542
+13428 espaco
+13471 espaco
+13500 espaco
+13520 clique 473 520
+13529 clique 472 484
+13531 espaco
+13569 espaco
+13758 clique 608 521
+13759 clique 455 334
+13760 clique 507 197
+13761 r
+13821 clique 341 520
+13824 clique 340 542
+13824 espaco
+13873 espaco
+13902 espaco
+13922 clique 473 520
+13931 clique 472 484
+13933 espaco
+13983 espaco
+14083 clique 608 521
+14084 clique 455 334
+14085 clique 374 243
+14086 r
+14140 espaco
+14187 espaco
+14379 clique 399 352

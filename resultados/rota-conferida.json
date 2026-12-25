@@ -1,0 +1,461 @@
+{
+ "castelos": 50,
+ "fins": [
+  499,
+  795,
+  974,
+  1192,
+  1480,
+  1911,
+  2153,
+  2436,
+  2671,
+  2889,
+  3052,
+  3354,
+  3589,
+  3854,
+  4092,
+  4307,
+  4603,
+  4859,
+  5081,
+  5271,
+  5602,
+  5829,
+  6290,
+  6692,
+  6974,
+  7220,
+  7497,
+  7664,
+  7950,
+  8192,
+  8436,
+  8749,
+  9000,
+  9513,
+  9768,
+  10144,
+  10415,
+  10603,
+  10813,
+  11076,
+  11333,
+  11579,
+  12048,
+  12341,
+  12640,
+  12956,
+  13362,
+  13758,
+  14083,
+  14338
+ ],
+ "diferencas": 0,
+ "ultimo_quadro": 14379,
+ "tela_final": "main_end|ended|",
+ "segundos": 352.975,
+ "por_castelo": [
+  {
+   "i": 0,
+   "nome": "Castle of Trainmeton",
+   "quadros": 233,
+   "fim": 499,
+   "projetil": null,
+   "acoes": "514 espaco; 564 espaco"
+  },
+  {
+   "i": 1,
+   "nome": "First Day of Spring",
+   "quadros": 295,
+   "fim": 795,
+   "projetil": null,
+   "acoes": "748 espaco; 758 espaco; 783 espaco; 786 espaco; 825 espaco"
+  },
+  {
+   "i": 2,
+   "nome": "King of the Hill",
+   "quadros": 176,
+   "fim": 974,
+   "projetil": null,
+   "acoes": "1046 espaco; 1093 espaco"
+  },
+  {
+   "i": 3,
+   "nome": "Three Little Princes",
+   "quadros": 217,
+   "fim": 1192,
+   "projetil": null,
+   "acoes": "1222 espaco; 1269 espaco"
+  },
+  {
+   "i": 4,
+   "nome": "Fort Hilly",
+   "quadros": 285,
+   "fim": 1480,
+   "projetil": null,
+   "acoes": "1443 espaco; 1486 espaco; 1515 espaco; 1522 espaco; 1574 espaco"
+  },
+  {
+   "i": 5,
+   "nome": "Stoneball Castle",
+   "quadros": 430,
+   "fim": 1911,
+   "projetil": null,
+   "acoes": "1728 espaco; 1765 espaco"
+  },
+  {
+   "i": 6,
+   "nome": "Great Tower",
+   "quadros": 239,
+   "fim": 2153,
+   "projetil": null,
+   "acoes": "2164 espaco; 2209 espaco"
+  },
+  {
+   "i": 7,
+   "nome": "Scaffolding",
+   "quadros": 282,
+   "fim": 2436,
+   "projetil": null,
+   "acoes": "2401 espaco; 2439 espaco; 2468 espaco; 2475 espaco; 2522 espaco"
+  },
+  {
+   "i": 8,
+   "nome": "Outpost",
+   "quadros": 232,
+   "fim": 2671,
+   "projetil": null,
+   "acoes": "2689 espaco; 2734 espaco"
+  },
+  {
+   "i": 9,
+   "nome": "Beach House",
+   "quadros": 217,
+   "fim": 2889,
+   "projetil": null,
+   "acoes": "2921 espaco; 2967 espaco"
+  },
+  {
+   "i": 10,
+   "nome": "Scenic View",
+   "quadros": 161,
+   "fim": 3052,
+   "projetil": null,
+   "acoes": "3138 espaco; 3185 espaco"
+  },
+  {
+   "i": 11,
+   "nome": "Window Shopping",
+   "quadros": 301,
+   "fim": 3354,
+   "projetil": null,
+   "acoes": "3302 espaco; 3349 espaco; 3378 espaco; 3380 espaco; 3426 espaco"
+  },
+  {
+   "i": 12,
+   "nome": "Flooding Plains",
+   "quadros": 234,
+   "fim": 3589,
+   "projetil": null,
+   "acoes": "3602 espaco; 3649 espaco"
+  },
+  {
+   "i": 13,
+   "nome": "Over a Cliff",
+   "quadros": 261,
+   "fim": 3854,
+   "projetil": null,
+   "acoes": "3840 espaco; 3888 espaco; 3917 espaco; 3924 espaco; 3942 espaco"
+  },
+  {
+   "i": 14,
+   "nome": "Highly Explosive",
+   "quadros": 237,
+   "fim": 4092,
+   "projetil": null,
+   "acoes": "4102 espaco; 4145 espaco"
+  },
+  {
+   "i": 15,
+   "nome": "Gunpowder Storage",
+   "quadros": 214,
+   "fim": 4307,
+   "projetil": null,
+   "acoes": "4341 espaco; 4384 espaco"
+  },
+  {
+   "i": 16,
+   "nome": "Privacy Wall",
+   "quadros": 293,
+   "fim": 4603,
+   "projetil": null,
+   "acoes": "4557 espaco; 4567 espaco; 4591 espaco; 4593 espaco; 4630 espaco"
+  },
+  {
+   "i": 17,
+   "nome": "Who Left That There?",
+   "quadros": 255,
+   "fim": 4859,
+   "projetil": null,
+   "acoes": "4851 espaco; 4897 espaco; 4926 espaco; 4933 espaco; 4981 espaco"
+  },
+  {
+   "i": 18,
+   "nome": "Three Little Princesses",
+   "quadros": 221,
+   "fim": 5081,
+   "projetil": null,
+   "acoes": "5109 espaco; 5156 espaco"
+  },
+  {
+   "i": 19,
+   "nome": "Junkyard Keeper",
+   "quadros": 189,
+   "fim": 5271,
+   "projetil": null,
+   "acoes": "5330 espaco; 5381 espaco"
+  },
+  {
+   "i": 20,
+   "nome": "Beach Front Castle",
+   "quadros": 328,
+   "fim": 5602,
+   "projetil": null,
+   "acoes": "5522 espaco; 5569 espaco; 5598 espaco; 5601 espaco; 5646 espaco"
+  },
+  {
+   "i": 21,
+   "nome": "Look Behind You",
+   "quadros": 226,
+   "fim": 5829,
+   "projetil": null,
+   "acoes": "5850 espaco; 5897 espaco; 5926 espaco; 5928 espaco; 5981 espaco"
+  },
+  {
+   "i": 22,
+   "nome": "Arrow Tower",
+   "quadros": 460,
+   "fim": 6290,
+   "projetil": null,
+   "acoes": "6077 espaco; 6123 espaco; 6152 espaco; 6157 espaco; 6204 espaco"
+  },
+  {
+   "i": 23,
+   "nome": "Unmanned Tower",
+   "quadros": 401,
+   "fim": 6692,
+   "projetil": null,
+   "acoes": "6538 espaco; 6581 espaco; 6610 espaco; 6613 espaco; 6658 espaco"
+  },
+  {
+   "i": 24,
+   "nome": "The Great Wall",
+   "quadros": 278,
+   "fim": 6974,
+   "projetil": null,
+   "acoes": "6943 espaco; 6981 espaco"
+  },
+  {
+   "i": 25,
+   "nome": "Chain Reaction",
+   "quadros": 245,
+   "fim": 7220,
+   "projetil": 5,
+   "acoes": "7230 clique 341 520; 7233 clique 351 474; 7235 espaco; 7278 espaco; 7307 espaco; 7310 espaco; 7358 espaco"
+  },
+  {
+   "i": 26,
+   "nome": "High Bridge",
+   "quadros": 276,
+   "fim": 7497,
+   "projetil": 6,
+   "acoes": "7476 clique 473 520; 7479 clique 467 485; 7482 espaco; 7521 espaco; 7550 espaco; 7553 espaco; 7600 espaco"
+  },
+  {
+   "i": 27,
+   "nome": "I Re-Fuse",
+   "quadros": 166,
+   "fim": 7664,
+   "projetil": 6,
+   "acoes": "7745 espaco; 7791 espaco"
+  },
+  {
+   "i": 28,
+   "nome": "From Above",
+   "quadros": 283,
+   "fim": 7950,
+   "projetil": 5,
+   "acoes": "7922 clique 341 520; 7925 clique 351 474; 7925 espaco; 7971 espaco; 8000 espaco; 8005 espaco; 8053 espaco"
+  },
+  {
+   "i": 29,
+   "nome": "Open the Hatch",
+   "quadros": 241,
+   "fim": 8192,
+   "projetil": 5,
+   "acoes": "8201 espaco; 8250 espaco; 8279 espaco; 8281 espaco; 8329 espaco"
+  },
+  {
+   "i": 30,
+   "nome": "Weak Foundation",
+   "quadros": 243,
+   "fim": 8436,
+   "projetil": 5,
+   "acoes": "8442 espaco; 8490 espaco; 8519 espaco; 8521 espaco; 8569 espaco"
+  },
+  {
+   "i": 31,
+   "nome": "Well Set Stone",
+   "quadros": 312,
+   "fim": 8749,
+   "projetil": 7,
+   "acoes": "8692 clique 473 520; 8696 clique 473 477; 8699 espaco; 8737 espaco; 8766 espaco; 8769 espaco; 8818 espaco"
+  },
+  {
+   "i": 32,
+   "nome": "Light the Fuse",
+   "quadros": 247,
+   "fim": 9000,
+   "projetil": 5,
+   "acoes": "9008 clique 473 520; 9017 clique 472 484; 9018 espaco; 9067 espaco"
+  },
+  {
+   "i": 33,
+   "nome": "Remove Tab Before Use",
+   "quadros": 512,
+   "fim": 9513,
+   "projetil": 11,
+   "acoes": "9256 clique 341 520; 9261 clique 349 550; 9261 espaco; 9311 espaco"
+  },
+  {
+   "i": 34,
+   "nome": "Sacrifice",
+   "quadros": 254,
+   "fim": 9768,
+   "projetil": 5,
+   "acoes": "9769 clique 473 520; 9778 clique 472 484; 9778 espaco; 9823 espaco; 9852 espaco; 9856 espaco; 9904 espaco"
+  },
+  {
+   "i": 35,
+   "nome": "Fire Proof Walls",
+   "quadros": 375,
+   "fim": 10144,
+   "projetil": 5,
+   "acoes": "10019 espaco; 10065 espaco; 10094 espaco; 10101 espaco; 10148 espaco"
+  },
+  {
+   "i": 36,
+   "nome": "Broken Circuit",
+   "quadros": 269,
+   "fim": 10415,
+   "projetil": 12,
+   "acoes": "10393 espaco; 10431 espaco"
+  },
+  {
+   "i": 37,
+   "nome": "Power Station",
+   "quadros": 187,
+   "fim": 10603,
+   "projetil": 12,
+   "acoes": "10664 espaco; 10716 espaco"
+  },
+  {
+   "i": 38,
+   "nome": "Antenna",
+   "quadros": 209,
+   "fim": 10813,
+   "projetil": 12,
+   "acoes": "10852 espaco; 10896 espaco"
+  },
+  {
+   "i": 39,
+   "nome": "Electrical Problems",
+   "quadros": 262,
+   "fim": 11076,
+   "projetil": 7,
+   "acoes": "11069 clique 341 520; 11075 clique 339 483; 11080 espaco; 11123 espaco; 11152 espaco; 11156 espaco; 11201 espaco"
+  },
+  {
+   "i": 40,
+   "nome": "Thick Walls",
+   "quadros": 254,
+   "fim": 11333,
+   "projetil": 3,
+   "acoes": "11334 clique 473 520; 11340 clique 472 474; 11341 espaco; 11390 espaco; 11419 espaco; 11421 espaco; 11471 espaco"
+  },
+  {
+   "i": 41,
+   "nome": "Iron Temple",
+   "quadros": 245,
+   "fim": 11579,
+   "projetil": 7,
+   "acoes": "11589 clique 473 520; 11593 clique 473 477; 11594 espaco; 11640 espaco; 11669 espaco; 11671 espaco; 11718 espaco"
+  },
+  {
+   "i": 42,
+   "nome": "Deep Within",
+   "quadros": 468,
+   "fim": 12048,
+   "projetil": 13,
+   "acoes": "11835 clique 473 520; 11841 clique 464 471; 11843 espaco; 11889 espaco; 11918 espaco; 11938 clique 341 520; 11944 clique 339 483; 11946 espaco; 11995 espaco"
+  },
+  {
+   "i": 43,
+   "nome": "Precarious",
+   "quadros": 292,
+   "fim": 12341,
+   "projetil": 7,
+   "acoes": "12296 espaco; 12334 espaco; 12363 espaco; 12368 espaco; 12413 espaco"
+  },
+  {
+   "i": 44,
+   "nome": "Bomb Shelter",
+   "quadros": 295,
+   "fim": 12640,
+   "projetil": 13,
+   "acoes": "12603 clique 401 449; 12603 espaco; 12649 espaco; 12678 espaco; 12698 clique 473 520; 12707 clique 472 484; 12707 espaco; 12754 espaco"
+  },
+  {
+   "i": 45,
+   "nome": "Valley Palace",
+   "quadros": 315,
+   "fim": 12956,
+   "projetil": 13,
+   "acoes": "12896 clique 341 520; 12899 clique 340 542; 12903 espaco; 12940 espaco; 12969 espaco; 12989 clique 473 520; 12998 clique 472 484; 13002 espaco; 13049 espaco"
+  },
+  {
+   "i": 46,
+   "nome": "Castle Conolopolis",
+   "quadros": 405,
+   "fim": 13362,
+   "projetil": 5,
+   "acoes": "13207 espaco; 13245 espaco; 13274 espaco; 13278 espaco; 13320 espaco"
+  },
+  {
+   "i": 47,
+   "nome": "Solid City",
+   "quadros": 395,
+   "fim": 13758,
+   "projetil": 13,
+   "acoes": "13618 clique 341 520; 13621 clique 340 542; 13621 espaco; 13664 espaco; 13693 espaco; 13713 clique 473 520; 13722 clique 472 484; 13724 espaco; 13762 espaco"
+  },
+  {
+   "i": 48,
+   "nome": "Sewer Rats",
+   "quadros": 324,
+   "fim": 14083,
+   "projetil": 13,
+   "acoes": "14014 clique 341 520; 14017 clique 340 542; 14017 espaco; 14066 espaco; 14095 espaco; 14115 clique 473 520; 14124 clique 472 484; 14126 espaco; 14176 espaco"
+  },
+  {
+   "i": 49,
+   "nome": "Ballroom Dance",
+   "quadros": 254,
+   "fim": 14338,
+   "projetil": 5,
+   "acoes": "14333 espaco; 14380 espaco"
+  }
+ ]
+}

@@ -247,7 +247,27 @@
   "8521 espaco",
   "8569 espaco",
   "8629 clique 608 521",
-  "8630 clique 455 334"
+  "8630 clique 455 334",
+  "8631 clique 493 143",
+  "8632 r",
+  "8692 clique 473 520",
+  "8696 clique 473 477",
+  "8699 espaco",
+  "8737 espaco",
+  "8766 espaco",
+  "8769 espaco",
+  "8818 espaco",
+  "8942 clique 608 521",
+  "8943 clique 455 334",
+  "8944 clique 516 183",
+  "8947 clique 291 248",
+  "8948 r",
+  "9008 clique 473 520",
+  "9017 clique 472 484",
+  "9018 espaco",
+  "9067 espaco",
+  "9193 clique 608 521",
+  "9194 clique 455 334"
  ],
  "rota": [
   {
@@ -771,6 +791,49 @@
    "fim": 8629,
    "quadros": 243,
    "acoes": "8442 espaco; 8490 espaco; 8519 espaco; 8521 espaco; 8569 espaco",
+   "candidato": 0,
+   "tela": "main_map"
+  },
+  {
+   "i": 31,
+   "nome": "Well Set Stone",
+   "entrada": 8631,
+   "resumo": [
+    "proj 5: 4242 tiros em 101.42s = 2510 tiros/min; 1383140 quadros = 13638 quadros/s; 1 soluções guardadas",
+    "proj 7: 4242 tiros em 36.88s = 6901 tiros/min; 694875 quadros = 18841 quadros/s; 6 soluções guardadas",
+    "proj 6: 4242 tiros em 24.86s = 10236 tiros/min; 491111 quadros = 19751 quadros/s; 0 soluções guardadas",
+    "proj 3: 4242 tiros em 29.16s = 8728 tiros/min; 500381 quadros = 17159 quadros/s; 0 soluções guardadas"
+   ],
+   "candidatos": 7,
+   "falhas": [],
+   "busca_s": 211.1,
+   "proj_entrada": 5,
+   "proj": 7,
+   "fim": 8942,
+   "quadros": 312,
+   "acoes": "8692 clique 473 520; 8696 clique 473 477; 8699 espaco; 8737 espaco; 8766 espaco; 8769 espaco; 8818 espaco",
+   "candidato": 0,
+   "tela": "main_map"
+  },
+  {
+   "i": 32,
+   "nome": "Light the Fuse",
+   "entrada": 8947,
+   "resumo": [
+    "proj 11: 4242 tiros em 213.46s = 1192 tiros/min; 1523547 quadros = 7137 quadros/s; 6 soluções guardadas",
+    "proj 7: 4242 tiros em 134.25s = 1896 tiros/min; 1174686 quadros = 8750 quadros/s; 2 soluções guardadas",
+    "proj 5: 4190 tiros em 33.88s = 7420 tiros/min; 251175 quadros = 7413 quadros/s; 6 soluções guardadas",
+    "proj 6: 4242 tiros em 21.99s = 11573 tiros/min; 205357 quadros = 9338 quadros/s; 0 soluções guardadas",
+    "proj 3: 4221 tiros em 26.88s = 9423 tiros/min; 203354 quadros = 7566 quadros/s; 0 soluções guardadas"
+   ],
+   "candidatos": 14,
+   "falhas": [],
+   "busca_s": 507.1,
+   "proj_entrada": 11,
+   "proj": 5,
+   "fim": 9193,
+   "quadros": 247,
+   "acoes": "9008 clique 473 520; 9017 clique 472 484; 9018 espaco; 9067 espaco",
    "candidato": 0,
    "tela": "main_map"
   }

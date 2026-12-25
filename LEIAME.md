@@ -13,11 +13,13 @@ Etapa 1 (controle quadro a quadro no motor) está pronta; o resumo dela ficou ma
 |---|---|
 | Cópia da física em Rust (`rapido/`) | Dá o **mesmo resultado que o motor, bit a bit**, no castelo 1: 231 quadros seguidos com posição, ângulo, velocidade, sorteio e câmera idênticos. Mais 8 tiros variados (acertos e erros) e um plano de 2 tiros com recarga: todos iguais. |
 | Velocidade | Castelo 1: 2.020 tiros em 4 s nos 4 núcleos (~30 mil tiros/min), contra 57 tiros/min no motor. Castelo de 55 peças: ~3,6 mil quadros/s por núcleo. |
-| Piloto da rota (`ferramentas/rota.py`) | Encadeou os **25 primeiros castelos**: 172,8 s de jogo desde o "New Game" (quadro 7170). Em todos, o fim previsto pelo rápido foi o fim medido no motor (0 divergências). |
+| Piloto da rota (`ferramentas/rota.py`) | Encadeou os **33 primeiros castelos** (até "Light the Fuse"): 223,3 s de jogo desde o "New Game". Em todos, o fim previsto pelo rápido foi o fim medido no motor (0 divergências). A partir do castelo 25 o piloto também testa trocar de projétil. |
 | Troca de projétil | Medida no motor (`ferramentas/roda.py` → `resultados/roda.json`): a troca pega entre 61 e 69 quadros depois do R, conforme o projétil. |
+| Abertura curta | Do "New Game" ao 1º castelo em 7 quadros (antes 200): cliques nos quadros 261, 262 (história), 263 (região) e 267 (castelo). Conferido no motor com 22 castelos: todos terminam 193 quadros antes, sem mudar mais nada (4,8 s a menos). |
+| Vídeo | `motor gravar` (compilado com `--features video`) desenha de verdade em software; um quadro de teste saiu certo. O vídeo completo ainda não foi gravado. |
 
-Ritmo até aqui: ~6,9 s por castelo. Se o resto mantiver o ritmo (não medido ainda), os 50 dariam perto de 5:45,
-bem abaixo de 9:31 (571,02 s; run de DieselR8: https://www.youtube.com/watch?v=uqZPZFVBy1E).
+O tempo acima ainda **não** desconta os 4,8 s da abertura curta. Falta rodar os castelos 34 a 50.
+O recorde humano é 9:31 (571,02 s; run de DieselR8: https://www.youtube.com/watch?v=uqZPZFVBy1E).
 
 ### Como a etapa 2 funciona
 1. O motor (Ruffle sem tela) entra no castelo, aperta R e grava um **despejo**: todos os objetos da física

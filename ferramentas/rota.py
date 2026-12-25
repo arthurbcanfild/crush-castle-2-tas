@@ -14,16 +14,26 @@ os.chdir(RAIZ)
 MOTOR, RAPIDO, SWF, PASTA = "motor/target/release/motor", "rapido/target/release/rapido", "swf/a.swf", "saida/rota"
 OP = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
 ATE = int(OP.get("ate", 50))
-BUSCAR = OP.get("buscar", "l=6 tiros=2 feixe=6 mostrar=6").split()
 MAPA, SIM = (608, 521), (455, 334)
 PROJ = ["rw", "rwc", "rs", "rsc", "ri", "ric", "rb", "rbc", "rfb", "rpb", "rrb", "rf", "rl", "rr", "ra", "rp"]
 SECAO = [0] * 6 + [1] * 5 + [2] * 5
-# projéteis que a busca não sabe usar sozinhos (pavio de 7 s, paraquedas, detonador): troca sempre
-RUINS = {int(x) for x in OP.get("ruins", "8,9,10").split(",") if x}
-# para quais projéteis vale tentar trocar
-TROCAS = [int(x) for x in OP.get("trocas", "7,5,6,3").split(",") if x]
-# sequências com troca de projétil entre os tiros: seqs=13>5,13>7
-SEQS = [[int(p) for p in x.split(">")] for x in OP.get("seqs", "").split(",") if x]
+# esperar=1: quando um castelo não sai, o piloto fica parado esperando novas opções em saida/rota/tentar.txt
+# (uma linha, opções separadas por "|": buscar=l=6 tiros=3 feixe=8 mostrar=6|trocas=7,5|seqs=13>5)
+ESPERAR = OP.get("esperar", "0") == "1"
+
+
+def configurar(op):
+    global BUSCAR, RUINS, TROCAS, SEQS
+    BUSCAR = op.get("buscar", "l=6 tiros=2 feixe=6 mostrar=6").split()
+    # projéteis que a busca não sabe usar sozinhos (pavio de 7 s, paraquedas, detonador): troca sempre
+    RUINS = {int(x) for x in op.get("ruins", "8,9,10").split(",") if x}
+    # para quais projéteis vale tentar trocar
+    TROCAS = [int(x) for x in op.get("trocas", "7,5,6,3").split(",") if x]
+    # sequências com troca de projétil entre os tiros: seqs=13>5,13>7
+    SEQS = [[int(p) for p in x.split(">")] for x in op.get("seqs", "").split(",") if x]
+
+
+configurar(OP)
 RODA = json.load(open("resultados/roda.json")) if os.path.exists("resultados/roda.json") else {}
 FASES = json.load(open("fases.json"))
 
@@ -100,6 +110,8 @@ def entrar(m, filme, q, i):
             q += 1
             continue
         # castelo escondido: ou estamos no mapa do mundo (clicar na região) ou ele ainda vai aparecer
+        if espera == 1:
+            print(f"  castelo {i} escondido no quadro {q}: {cast.get((reg, pl, prox['castelo']))}; região {reg} província {pl}", flush=True)
         x0, y0, x1, y1 = regioes[reg]
         clicou = False
         if espera == 1:
@@ -171,6 +183,96 @@ def calibrar(m, q, cliques, qt, sq):
     return atrasos
 
 
+def procurar(m, q, i, fase, desp):
+    """Procura o melhor plano para o castelo i (motor parado no quadro q, logo depois do R).
+    Devolve (melhor, falhas, candidatos, resumo, projétil carregado)."""
+    # projétil carregado e projéteis liberados
+    cur = int(float(m.cmd("num game.hud._projectileIndex")[0].split("= ")[1]))
+    livres = min(15, int(float(m.cmd("num saveObject.provincesUnlocked")[0].split("= ")[1])))
+    opcoes = [] if cur in RUINS else [(cur, "", 0)]
+    # nas províncias das poções, testa também a poção da província e a de fogo
+    extras = [x for x in (fase["provincia"], 11) if 11 <= x <= 14 and x not in TROCAS]
+    for p in TROCAS + list(dict.fromkeys(extras)):
+        if p >= livres or p == cur:
+            continue
+        cl = RODA.get(str(SECAO[cur]), {}).get(str(p))
+        if not cl:
+            continue
+        t = troca_inicial(m, q, cur, p)
+        if t:
+            opcoes.append((p, t[0], t[1]))
+    achou, falhas, cands, resumo, melhor = None, [], [], [], None
+    for p, cliques, qt in opcoes:
+        extra = [f"troca={p}:{qt}"] if cliques else []
+        if melhor:
+            extra.append(f"corte={melhor[0]}")
+        r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + BUSCAR + extra, capture_output=True, text=True).stdout
+        cs = [l for l in r.splitlines() if l.startswith("CAND")]
+        resumo += [f"proj {p}: " + l for l in r.splitlines() if "tiros em" in l]
+        cands += cs
+        for k, c in enumerate(cs[:6]):
+            cab, acoes = c.split("|")
+            fim = int(cab.split()[1].split("=")[1])
+            if melhor and fim >= melhor[0]:
+                break
+            acoes = (cliques + "; " if cliques else "") + acoes.strip()
+            es = estados(m.cmd(f"testar {fim} | {acoes}"))
+            fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
+            if fim_motor == fim:
+                melhor = (fim, acoes, k, p)
+                break
+            falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, proj=p))
+            print(f"  castelo {i}: projétil {p}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
+    # sequências com troca no meio (ex.: seqs=13>5 = gelo no 1º tiro, 3 ferros no 2º)
+    for sq in SEQS:
+        if any(p >= livres for p in sq):
+            continue
+        ini = ("", 0) if sq[0] == cur else next(((ac, qt) for p, ac, qt in opcoes if p == sq[0]), None) or troca_inicial(m, q, cur, sq[0])
+        if ini is None:
+            print(f"  castelo {i}: sequência {sq}: não consegui a troca inicial", flush=True)
+            continue
+        cliques, qt = ini
+        atrasos = calibrar(m, q, cliques, qt, sq)
+        if atrasos is None:
+            print(f"  castelo {i}: sequência {sq}: não consegui medir a troca do meio", flush=True)
+            continue
+        extra = [f"troca={sq[0]}:{qt}"] if cliques else []
+        extra.append("seq=" + ",".join("-" if a is None else f"{b}@{a}" for a, b in zip(atrasos, sq[1:])))
+        if melhor:
+            extra.append(f"corte={melhor[0]}")
+        args = [b for b in BUSCAR if not b.startswith("tiros=")] + [f"tiros={len(sq)}"]
+        r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + args + extra, capture_output=True, text=True).stdout
+        cs = [l for l in r.splitlines() if l.startswith("CAND")]
+        resumo += [f"seq {sq} atrasos {atrasos}: " + l for l in r.splitlines() if "tiros em" in l]
+        cands += cs
+        for k, c in enumerate(cs[:6]):
+            cab, acoes = c.split("|")
+            fim = int(cab.split()[1].split("=")[1])
+            if melhor and fim >= melhor[0]:
+                break
+            # ações do rápido: lançar, soltar, recarregar (a cada 3 "espaco" começa outro tiro), "troca"
+            partes, n, esp = [cliques] if cliques else [], 0, 0
+            for a in acoes.strip().split("; "):
+                qa, oq = a.split()
+                if oq.startswith("troca"):
+                    cl = RODA[str(SECAO[sq[n - 1]])][str(sq[n])]
+                    partes += [f"{int(qa) - cl[-1][0] + d} clique {x} {y}" for d, x, y in cl]
+                else:
+                    partes.append(a)
+                    esp += 1
+                    if esp % 3 == 0:
+                        n += 1
+            acoes = "; ".join(partes)
+            es = estados(m.cmd(f"testar {fim} | {acoes}"))
+            fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
+            if fim_motor == fim:
+                melhor = (fim, acoes, k, sq[0], sq)
+                break
+            falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, seq=sq))
+            print(f"  castelo {i}: sequência {sq}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
+    return melhor, falhas, cands, resumo, cur
+
+
 def salvar(filme, rota):
     json.dump(dict(filme=filme, rota=rota), open(f"{PASTA}/rota.json", "w"), indent=1, ensure_ascii=False)
     open(f"{PASTA}/filme.txt", "w").write("\n".join(filme) + "\n")
@@ -204,90 +306,21 @@ def main():
         m.cmd(f"ir {q + 1} despejo={desp} | {q + 1} r")
         q += 1
         tb = time.time()
-        # projétil carregado e projéteis liberados
-        cur = int(float(m.cmd("num game.hud._projectileIndex")[0].split("= ")[1]))
-        livres = min(15, int(float(m.cmd("num saveObject.provincesUnlocked")[0].split("= ")[1])))
-        opcoes = [] if cur in RUINS else [(cur, "", 0)]
-        # nas províncias das poções, testa também a poção da província e a de fogo
-        extras = [x for x in (fase["provincia"], 11) if 11 <= x <= 14 and x not in TROCAS]
-        for p in TROCAS + list(dict.fromkeys(extras)):
-            if p >= livres or p == cur:
-                continue
-            cl = RODA.get(str(SECAO[cur]), {}).get(str(p))
-            if not cl:
-                continue
-            t = troca_inicial(m, q, cur, p)
-            if t:
-                opcoes.append((p, t[0], t[1]))
-        achou, falhas, cands, resumo, melhor = None, [], [], [], None
-        for p, cliques, qt in opcoes:
-            extra = [f"troca={p}:{qt}"] if cliques else []
-            if melhor:
-                extra.append(f"corte={melhor[0]}")
-            r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + BUSCAR + extra, capture_output=True, text=True).stdout
-            cs = [l for l in r.splitlines() if l.startswith("CAND")]
-            resumo += [f"proj {p}: " + l for l in r.splitlines() if "tiros em" in l]
-            cands += cs
-            for k, c in enumerate(cs[:6]):
-                cab, acoes = c.split("|")
-                fim = int(cab.split()[1].split("=")[1])
-                if melhor and fim >= melhor[0]:
-                    break
-                acoes = (cliques + "; " if cliques else "") + acoes.strip()
-                es = estados(m.cmd(f"testar {fim} | {acoes}"))
-                fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
-                if fim_motor == fim:
-                    melhor = (fim, acoes, k, p)
-                    break
-                falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, proj=p))
-                print(f"  castelo {i}: projétil {p}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
-        # sequências com troca no meio (ex.: seqs=13>5 = gelo no 1º tiro, 3 ferros no 2º)
-        for sq in SEQS:
-            if any(p >= livres for p in sq):
-                continue
-            ini = ("", 0) if sq[0] == cur else next(((ac, qt) for p, ac, qt in opcoes if p == sq[0]), None) or troca_inicial(m, q, cur, sq[0])
-            if ini is None:
-                print(f"  castelo {i}: sequência {sq}: não consegui a troca inicial", flush=True)
-                continue
-            cliques, qt = ini
-            atrasos = calibrar(m, q, cliques, qt, sq)
-            if atrasos is None:
-                print(f"  castelo {i}: sequência {sq}: não consegui medir a troca do meio", flush=True)
-                continue
-            extra = [f"troca={sq[0]}:{qt}"] if cliques else []
-            extra.append("seq=" + ",".join("-" if a is None else f"{b}@{a}" for a, b in zip(atrasos, sq[1:])))
-            if melhor:
-                extra.append(f"corte={melhor[0]}")
-            args = [b for b in BUSCAR if not b.startswith("tiros=")] + [f"tiros={len(sq)}"]
-            r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + args + extra, capture_output=True, text=True).stdout
-            cs = [l for l in r.splitlines() if l.startswith("CAND")]
-            resumo += [f"seq {sq} atrasos {atrasos}: " + l for l in r.splitlines() if "tiros em" in l]
-            cands += cs
-            for k, c in enumerate(cs[:6]):
-                cab, acoes = c.split("|")
-                fim = int(cab.split()[1].split("=")[1])
-                if melhor and fim >= melhor[0]:
-                    break
-                # ações do rápido: lançar, soltar, recarregar (a cada 3 "espaco" começa outro tiro), "troca"
-                partes, n, esp = [cliques] if cliques else [], 0, 0
-                for a in acoes.strip().split("; "):
-                    qa, oq = a.split()
-                    if oq.startswith("troca"):
-                        cl = RODA[str(SECAO[sq[n - 1]])][str(sq[n])]
-                        partes += [f"{int(qa) - cl[-1][0] + d} clique {x} {y}" for d, x, y in cl]
-                    else:
-                        partes.append(a)
-                        esp += 1
-                        if esp % 3 == 0:
-                            n += 1
-                acoes = "; ".join(partes)
-                es = estados(m.cmd(f"testar {fim} | {acoes}"))
-                fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
-                if fim_motor == fim:
-                    melhor = (fim, acoes, k, sq[0], sq)
-                    break
-                falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, seq=sq))
-                print(f"  castelo {i}: sequência {sq}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
+        while True:
+            melhor, falhas, cands, resumo, cur = procurar(m, q, i, fase, desp)
+            if melhor or not ESPERAR:
+                break
+            # nada confirmado: fica esperando novas opções em saida/rota/tentar.txt (o motor continua no lugar)
+            print(f"castelo {i} ({fase['nome']}): nada confirmado com buscar={' '.join(BUSCAR)} trocas={TROCAS} seqs={SEQS}. {resumo} Esperando {PASTA}/tentar.txt", flush=True)
+            while not os.path.exists(f"{PASTA}/tentar.txt"):
+                time.sleep(5)
+            novas = dict(a.split("=", 1) for a in open(f"{PASTA}/tentar.txt").read().strip().split("|") if "=" in a)
+            os.remove(f"{PASTA}/tentar.txt")
+            if "parar" in novas:
+                break
+            configurar({**OP, **{k.strip(): v.strip() for k, v in novas.items()}})
+        configurar(OP)  # o castelo seguinte volta às opções da linha de comando
+        achou = None
         if melhor:
             achou = melhor[:3]
         tb = time.time() - tb

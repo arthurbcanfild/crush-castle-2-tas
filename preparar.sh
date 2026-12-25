@@ -8,3 +8,5 @@ if [ ! -e ruffle/core ]; then
 fi
 (cd motor && cargo build --release)
 echo "pronto: motor/target/release/motor"
+# Versão ~1,5x mais rápida para buscas longas (mesmos resultados; uns 4 minutos a mais para compilar):
+#   cd motor && CARGO_TARGET_DIR=../motor-lto CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 cargo build --release

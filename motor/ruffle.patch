@@ -23,6 +23,19 @@ index bcbc1e73..86e96b60 100644
  }
  
  /// Implements `flash.utils.setInterval`
+diff --git a/core/src/avm_rng.rs b/core/src/avm_rng.rs
+index cee7f19b..5b54f17d 100644
+--- a/core/src/avm_rng.rs
++++ b/core/src/avm_rng.rs
+@@ -11,7 +11,7 @@ const U_XOR_MASK: u32 = 0x48000000;
+ // This struct should not be cloned or copied.
+ #[derive(Debug, Default)]
+ pub struct AvmRng {
+-    u_value: u32,
++    pub(crate) u_value: u32,
+ }
+ 
+ impl AvmRng {
 diff --git a/core/src/input.rs b/core/src/input.rs
 index 922d13ea..7d469315 100644
 --- a/core/src/input.rs
@@ -48,16 +61,34 @@ index e2713e04..27dfe62b 100644
  mod tessellation_cache;
  pub mod timer;
  mod types;
+diff --git a/core/src/player.rs b/core/src/player.rs
+index 5566a440..e1b99a0f 100644
+--- a/core/src/player.rs
++++ b/core/src/player.rs
+@@ -620,6 +620,11 @@ impl Player {
+         self.audio.tick();
+     }
+ 
++    /// crush-castle-tas: estado do sorteio (0 = ainda não semeado).
++    pub fn tas_sorteio(&mut self) -> &mut u32 {
++        &mut self.rng.u_value
++    }
++
+     pub fn time_til_next_timer(&self) -> Option<f64> {
+         self.time_til_next_timer
+     }
 diff --git a/core/src/tas.rs b/core/src/tas.rs
 new file mode 100644
-index 00000000..685e65a1
+index 00000000..ba6c711c
 --- /dev/null
 +++ b/core/src/tas.rs
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,132 @@
 +//! Acréscimo do projeto crush-castle-tas: relógio falso e leitura do estado do jogo.
 +use crate::avm2::property::Property;
-+use crate::avm2::{Object, TObject, Value};
-+use crate::display_object::{TDisplayObject};
++use crate::avm2::{Activation, Object, TObject, Value};
++use crate::context::UpdateContext;
++use crate::string::AvmString;
++use crate::display_object::{BoundsMode, TDisplayObject};
 +use crate::player::Player;
 +use std::sync::atomic::{AtomicU32, Ordering};
 +
@@ -103,28 +134,37 @@ index 00000000..685e65a1
 +        _ => f64::NAN,
 +    }
 +}
-+fn caminho<'gc>(raiz: Object<'gc>, c: &str) -> Option<Value<'gc>> {
++/// Segue "a.b.c" a partir de `raiz`. Campos declarados são lidos direto; o que não for campo
++/// (propriedade dinâmica, índice de Array) é lido como o ActionScript leria.
++fn caminho<'gc>(ctx: &mut UpdateContext<'gc>, raiz: Object<'gc>, c: &str) -> Option<Value<'gc>> {
 +    let mut v = Value::Object(raiz);
 +    for p in c.split('.') {
-+        v = campo(v.as_object()?, p)?;
++        v = match campo(v.as_object()?, p) {
++            Some(x) => x,
++            None => {
++                let mut act = Activation::from_nothing(ctx);
++                let nome = AvmString::new_utf8(act.gc(), p);
++                v.get_public_property(nome, &mut act).ok()?
++            }
++        };
 +    }
 +    Some(v)
 +}
-+fn com_raiz<R>(pl: &mut Player, f: impl for<'gc> FnOnce(Object<'gc>) -> R) -> Option<R> {
++fn com_raiz<R>(pl: &mut Player, f: impl for<'gc> FnOnce(&mut UpdateContext<'gc>, Object<'gc>) -> R) -> Option<R> {
 +    pl.mutate_with_update_context(|c| {
 +        let r = c.stage.root_clip()?.object2()?;
-+        Some(f(r.into()))
++        Some(f(c, r.into()))
 +    })
 +}
 +
 +/// Números em cada caminho a partir de `Main` (ex.: "game.peopleKilled"); NaN se não houver.
 +pub fn numeros<const N: usize>(pl: &mut Player, cs: [&str; N]) -> [f64; N] {
-+    com_raiz(pl, |r| cs.map(|c| num(caminho(r, c)))).unwrap_or([f64::NAN; N])
++    com_raiz(pl, |x, r| cs.map(|c| num(caminho(x, r, c)))).unwrap_or([f64::NAN; N])
 +}
 +/// Textos em cada caminho a partir de `Main`; "" se não houver.
 +pub fn textos<const N: usize>(pl: &mut Player, cs: [&str; N]) -> [String; N] {
-+    com_raiz(pl, |r| {
-+        cs.map(|c| match caminho(r, c) {
++    com_raiz(pl, |x, r| {
++        cs.map(|c| match caminho(x, r, c) {
 +            Some(Value::String(s)) => s.to_string(),
 +            _ => String::new(),
 +        })
@@ -133,9 +173,9 @@ index 00000000..685e65a1
 +}
 +/// Corpos móveis do castelo, na ordem interna da física.
 +pub fn corpos(pl: &mut Player) -> Vec<Corpo> {
-+    com_raiz(pl, |r| {
++    com_raiz(pl, |x, r| {
 +        let mut v = vec![];
-+        let mut b = obj(caminho(r, "game.space.activeBodies"));
++        let mut b = obj(caminho(x, r, "game.space.activeBodies"));
 +        while let Some(o) = b {
 +            let xy = |c: &str, d: &str| num(obj(campo(o, c)).and_then(|p| campo(p, d)));
 +            v.push(Corpo {
@@ -158,4 +198,20 @@ index 00000000..685e65a1
 +        v
 +    })
 +    .unwrap_or_default()
++}
++
++/// Retângulo na tela (pixels) do objeto de tela no caminho dado: [x0, y0, x1, y1, visível].
++/// "Visível" exige que ele e todos os pais estejam visíveis.
++pub fn retangulo(pl: &mut Player, c: &str) -> Option<[f64; 5]> {
++    com_raiz(pl, |x, r| {
++        let d = caminho(x, r, c)?.as_object()?.as_display_object()?;
++        let b = d.world_bounds(BoundsMode::Engine);
++        let (mut vis, mut n) = (true, Some(d));
++        while let Some(o) = n {
++            vis &= o.visible();
++            n = o.parent();
++        }
++        Some([b.x_min.to_pixels(), b.y_min.to_pixels(), b.x_max.to_pixels(), b.y_max.to_pixels(), vis as u8 as f64])
++    })
++    .flatten()
 +}

@@ -1,0 +1,224 @@
+s1 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=6768fa2efc8cb181
+s1 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 690, 691, 700] digital=bebe1542846d493d
+s1 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=3cae9eec7ef47c01
+s1 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=42d6f681e36ad29e
+s1 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=44d8ed2c739f0a1a
+s1 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=fc70f2df31129936
+s1 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=37e65febfd2ab1de
+s1 r461 L514 d50 | fim=0 mortos=2/4 tiros=1 mortes=[636, 693] digital=e1102f81cb20ddbe
+s1 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=2c3a9547039269ff
+s1 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=1a58ed3db5f66ee8
+s1 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 687] digital=6f74c53c6b4c6972
+s1 r461 L515 d50 | fim=0 mortos=1/4 tiros=1 mortes=[632] digital=1bec701437ecc0e8
+s1 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 688] digital=9a1a754d699234ca
+s1 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=2774578cbf990969
+s1 r461 L516 d49 | fim=700 mortos=4/4 tiros=1 mortes=[686, 689, 691, 700] digital=27c43fa097e3b276
+s1 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 671] digital=37a6a383eff6376b
+s1 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s1 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s1 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s1 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s1 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=c25e386d45819275
+s1 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=42d6f681e36ad29e
+s1 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=28f9c73181780f0b
+s1 r462 L514 d50 | fim=0 mortos=3/4 tiros=1 mortes=[636, 691, 692] digital=95c6fe0582e2aa15
+s1 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=bd3308f752bf299e
+s1 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=37e65febfd2ab1de
+s1 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=f00ac3a4827d60c5
+s1 r462 L515 d50 | fim=0 mortos=2/4 tiros=1 mortes=[637, 694] digital=64e24484f73da68e
+s1 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 688] digital=4b254eb775e1b94a
+s1 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=f26c32eee15f27fa
+s1 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=e674677aa47ec888
+s1 r462 L516 d50 | fim=0 mortos=1/4 tiros=1 mortes=[633] digital=8b910ff8bf3c1d42
+s2 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=6768fa2efc8cb181
+s2 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=4ca6932c8879c1ec
+s2 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 692, 700] digital=18b90d04b9fef365
+s2 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=3cae9eec7ef47c01
+s2 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=fc70f2df31129936
+s2 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=cbbff9b1b98b5512
+s2 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=2451cc7a2a01856e
+s2 r461 L514 d50 | fim=0 mortos=3/4 tiros=1 mortes=[636, 682, 693] digital=7f091b33c07a8052
+s2 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=f816ccc921233b53
+s2 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=2c3a9547039269ff
+s2 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=200b4590ddea96df
+s2 r461 L515 d50 | fim=0 mortos=1/4 tiros=1 mortes=[632] digital=1bec701437ecc0e8
+s2 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=7a500391571ea575
+s2 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=82cff260ddae6edd
+s2 r461 L516 d49 | fim=699 mortos=4/4 tiros=1 mortes=[686, 689, 691, 699] digital=c80cb17554c13e57
+s2 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 671] digital=39acea458d6f7f54
+s2 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s2 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s2 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s2 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s2 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=c25e386d45819275
+s2 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=28f9c73181780f0b
+s2 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=4ca6932c8879c1ec
+s2 r462 L514 d50 | fim=0 mortos=2/4 tiros=1 mortes=[636, 693] digital=66db1065a4b181c3
+s2 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=af7488909b6b58ca
+s2 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=74855e5ba69693e7
+s2 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=4acf1db6b21fc6f2
+s2 r462 L515 d50 | fim=0 mortos=3/4 tiros=1 mortes=[637, 683, 694] digital=33b580d27b70ff91
+s2 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=0bb21d87f9105d19
+s2 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=60d7f288f37da236
+s2 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=f26c32eee15f27fa
+s2 r462 L516 d50 | fim=0 mortos=1/4 tiros=1 mortes=[633] digital=8b910ff8bf3c1d42
+s3 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=810cea4cf6c5b36b
+s3 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=12f9632c4adf449a
+s3 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=aadd5109863f6c8a
+s3 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 692, 700] digital=b9da45e1f04b70a3
+s3 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=2451cc7a2a01856e
+s3 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=99f437ad98a97985
+s3 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=294df12b4699dae4
+s3 r461 L514 d50 | fim=693 mortos=4/4 tiros=1 mortes=[636, 682, 693] digital=8c9c536b49cff40c
+s3 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=9de05358dcc0a065
+s3 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=2c3a9547039269ff
+s3 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=39bf52037dc6c35d
+s3 r461 L515 d50 | fim=0 mortos=2/4 tiros=1 mortes=[632, 687] digital=e8adb4e569e89248
+s3 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=7a500391571ea575
+s3 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=82cff260ddae6edd
+s3 r461 L516 d49 | fim=700 mortos=4/4 tiros=1 mortes=[686, 689, 691, 700] digital=cfef2b95d1fe5cb0
+s3 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 688] digital=72ec0f2904f1d963
+s3 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s3 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s3 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s3 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s3 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=88c851e7f83b5a08
+s3 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=9bef012513159a27
+s3 r462 L514 d50 | fim=0 mortos=2/4 tiros=1 mortes=[636, 693] digital=dcb44cc6113ec44c
+s3 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=12f9632c4adf449a
+s3 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=af7488909b6b58ca
+s3 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=74855e5ba69693e7
+s3 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=23eaaa52a0232945
+s3 r462 L515 d50 | fim=694 mortos=4/4 tiros=1 mortes=[637, 683, 694] digital=8c9c536b49cff40c
+s3 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=17721c7569e947df
+s3 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=f26c32eee15f27fa
+s3 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=ec0a9ccbad784ff4
+s3 r462 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 688] digital=bf1982453add5a17
+s4 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=9ac66d30dff7202a
+s4 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 690, 691, 700] digital=74d72e27fa77e533
+s4 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=60d6cb305d1283d5
+s4 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=aadd5109863f6c8a
+s4 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=355aeb14ce8e43ec
+s4 r461 L514 d50 | fim=692 mortos=4/4 tiros=1 mortes=[636, 682, 690, 692] digital=b558f1fd2895788a
+s4 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=99f437ad98a97985
+s4 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=9af70807d7a762c7
+s4 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=7989fad72d700d2e
+s4 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=ed75567bd90f11ed
+s4 r461 L515 d50 | fim=0 mortos=2/4 tiros=1 mortes=[632, 687] digital=9273dd2c1642d037
+s4 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=77a33436a33ee5f6
+s4 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=c6122b230aa11e1b
+s4 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=2774578cbf990969
+s4 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 688] digital=6c3dd5d0f1ca0a68
+s4 r461 L516 d49 | fim=699 mortos=4/4 tiros=1 mortes=[686, 689, 691, 699] digital=e11e0cde7e79effb
+s4 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s4 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s4 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s4 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s4 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=cb134ac68a31d7c8
+s4 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=9bef012513159a27
+s4 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=60d6cb305d1283d5
+s4 r462 L514 d50 | fim=0 mortos=3/4 tiros=1 mortes=[636, 691, 692] digital=a02be61c1da0847f
+s4 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=4ae01efd875f06bc
+s4 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=5c815618b4c91b58
+s4 r462 L515 d50 | fim=693 mortos=4/4 tiros=1 mortes=[637, 683, 691, 693] digital=b558f1fd2895788a
+s4 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=91023cdd7e8386a8
+s4 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=537184011160991d
+s4 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=b8899f1ec060f088
+s4 r462 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 688] digital=1668a36fa816cde6
+s4 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=c328c3fc8d1be195
+s5 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=3ba55650f2b8a0fc
+s5 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=3cae9eec7ef47c01
+s5 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=a1fe3082d332cd72
+s5 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 690, 691, 700] digital=bebe1542846d493d
+s5 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=2451cc7a2a01856e
+s5 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=99677ab58a974d38
+s5 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=fc70f2df31129936
+s5 r461 L514 d50 | fim=692 mortos=4/4 tiros=1 mortes=[636, 682, 690, 692] digital=6cfcf872c9e7bc09
+s5 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 687] digital=8fe8b6c60fb40281
+s5 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=7989fad72d700d2e
+s5 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=dc9b17021bed900a
+s5 r461 L515 d50 | fim=0 mortos=1/4 tiros=1 mortes=[632] digital=1bec701437ecc0e8
+s5 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 688] digital=ab9c91faa064b2f9
+s5 r461 L516 d49 | fim=697 mortos=4/4 tiros=1 mortes=[686, 689, 691, 697] digital=a91ae557d68d7891
+s5 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=2774578cbf990969
+s5 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 671] digital=585668ac0c7dc933
+s5 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s5 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s5 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s5 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s5 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=4b9b10dec94b7527
+s5 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=28f9c73181780f0b
+s5 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=a1fe3082d332cd72
+s5 r462 L514 d50 | fim=0 mortos=3/4 tiros=1 mortes=[636, 691, 692] digital=95c6fe0582e2aa15
+s5 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=41457d903cc4347f
+s5 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=5c815618b4c91b58
+s5 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=af7488909b6b58ca
+s5 r462 L515 d50 | fim=693 mortos=4/4 tiros=1 mortes=[637, 683, 691, 693] digital=6cfcf872c9e7bc09
+s5 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 688] digital=036d345bd6277331
+s5 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=b8899f1ec060f088
+s5 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=e674677aa47ec888
+s5 r462 L516 d50 | fim=0 mortos=1/4 tiros=1 mortes=[633] digital=8b910ff8bf3c1d42
+s6 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=719ba8a7a68f0f07
+s6 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=b41b6a004c006673
+s6 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=6d45519d5f3ad69a
+s6 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 692, 700] digital=174645125efa60e5
+s6 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=bc5d4078067b28b2
+s6 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=d5d27455cbb93adf
+s6 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=8334ff291a525bd5
+s6 r461 L514 d50 | fim=0 mortos=3/4 tiros=1 mortes=[636, 691, 692] digital=179af2fb273e3d73
+s6 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=ac6f96865fdef26b
+s6 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=93153ec4ebf565d5
+s6 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=b7086751c516a88a
+s6 r461 L515 d50 | fim=0 mortos=1/4 tiros=1 mortes=[632] digital=fee3aa6699922c49
+s6 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=b75812b16d0e3491
+s6 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=82cff260ddae6edd
+s6 r461 L516 d49 | fim=700 mortos=4/4 tiros=1 mortes=[686, 689, 691, 700] digital=ad20bc0ff3e0e0fa
+s6 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 688] digital=e5ddca01b5d564f3
+s6 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s6 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s6 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s6 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s6 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=2eb1241004a512be
+s6 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=7c168fbdc25d36c5
+s6 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=6d45519d5f3ad69a
+s6 r462 L514 d50 | fim=0 mortos=2/4 tiros=1 mortes=[636, 693] digital=dcb44cc6113ec44c
+s6 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=91803e1f919330cd
+s6 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=aa464d71d38881fc
+s6 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=d59509c7349bf8fa
+s6 r462 L515 d50 | fim=0 mortos=3/4 tiros=1 mortes=[637, 692, 693] digital=bd87f1f76563d4df
+s6 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 689] digital=6a704119ae3bacae
+s6 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=a55e777592b12df4
+s6 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=539aac8e0726a07d
+s6 r462 L516 d50 | fim=0 mortos=1/4 tiros=1 mortes=[633] digital=75266fe09f261072
+s7 r461 L513 d50 | fim=700 mortos=4/4 tiros=1 mortes=[635, 681, 692, 700] digital=fe1b2f08631d2131
+s7 r461 L513 d49 | fim=698 mortos=4/4 tiros=1 mortes=[690, 696, 697, 698] digital=38dc861500959790
+s7 r461 L513 d48 | fim=0 mortos=1/4 tiros=1 mortes=[638] digital=3cae9eec7ef47c01
+s7 r461 L513 d47 | fim=0 mortos=2/4 tiros=1 mortes=[675, 689] digital=810cea4cf6c5b36b
+s7 r461 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[682, 687] digital=9dc4e602296b6e99
+s7 r461 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=fc70f2df31129936
+s7 r461 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=7df43541a9ecd455
+s7 r461 L514 d50 | fim=0 mortos=2/4 tiros=1 mortes=[636, 693] digital=e1102f81cb20ddbe
+s7 r461 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 687] digital=6f74c53c6b4c6972
+s7 r461 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=2c3a9547039269ff
+s7 r461 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=b4d7c0bad0b396d6
+s7 r461 L515 d50 | fim=0 mortos=1/4 tiros=1 mortes=[632] digital=1bec701437ecc0e8
+s7 r461 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 688] digital=9a1a754d699234ca
+s7 r461 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=c5e62167665a9da9
+s7 r461 L516 d49 | fim=700 mortos=4/4 tiros=1 mortes=[686, 689, 691, 700] digital=200eac7f69c3fb04
+s7 r461 L516 d50 | fim=0 mortos=2/4 tiros=1 mortes=[633, 671] digital=4afe71595cb8d7e8
+s7 r462 L513 d47 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=9a460335ba784db2
+s7 r462 L513 d48 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=4bad4a52171605f6
+s7 r462 L513 d49 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=16d3a1ba6318cc9f
+s7 r462 L513 d50 | fim=0 mortos=0/4 tiros=0 mortes=[] digital=69fbf88c8305f119
+s7 r462 L514 d47 | fim=0 mortos=2/4 tiros=1 mortes=[676, 690] digital=88c851e7f83b5a08
+s7 r462 L514 d48 | fim=0 mortos=1/4 tiros=1 mortes=[639] digital=28f9c73181780f0b
+s7 r462 L514 d49 | fim=699 mortos=4/4 tiros=1 mortes=[691, 697, 698, 699] digital=38dc861500959790
+s7 r462 L514 d50 | fim=0 mortos=3/4 tiros=1 mortes=[636, 682, 693] digital=baaebb09a81c4a94
+s7 r462 L515 d47 | fim=0 mortos=2/4 tiros=1 mortes=[683, 688] digital=5698f697886997d9
+s7 r462 L515 d48 | fim=0 mortos=1/4 tiros=1 mortes=[640] digital=f00ac3a4827d60c5
+s7 r462 L515 d49 | fim=700 mortos=4/4 tiros=1 mortes=[692, 698, 699, 700] digital=f311217f6d81c728
+s7 r462 L515 d50 | fim=0 mortos=2/4 tiros=1 mortes=[637, 694] digital=64e24484f73da68e
+s7 r462 L516 d47 | fim=0 mortos=2/4 tiros=1 mortes=[684, 688] digital=4b254eb775e1b94a
+s7 r462 L516 d50 | fim=0 mortos=1/4 tiros=1 mortes=[633] digital=8b910ff8bf3c1d42
+s7 r462 L516 d48 | fim=0 mortos=1/4 tiros=1 mortes=[641] digital=f26c32eee15f27fa
+s7 r462 L516 d49 | fim=0 mortos=3/4 tiros=1 mortes=[693, 699, 700] digital=8f3f7d316327d6c1

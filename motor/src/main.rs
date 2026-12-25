@@ -59,6 +59,12 @@ fn main() {
                         "{} fase={} {}|{}|{} mortos={}/{} tiros={} corpos={} digital={:016x}",
                         j.quadro, e.quadro_fase, e.tela, e.partida, e.trabuco, e.mortos, e.total, e.tiros, c.len(), digital(&c)
                     );
+                    for c in a.iter().filter_map(|x| x.strip_prefix("ret=")) {
+                        println!("  {c} = {:?} sorteio={:08x}", j.retangulo(c), j.sorteio());
+                    }
+                    for c in a.iter().filter_map(|x| x.strip_prefix("num=")) {
+                        println!("  {c} = {}", ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), [c])[0]);
+                    }
                     if op("tempo", 0) == 1 {
                         eprintln!("  quadro {} aos {:.2}s", j.quadro, t0.elapsed().as_secs_f64());
                     }

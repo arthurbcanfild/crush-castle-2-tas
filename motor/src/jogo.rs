@@ -117,6 +117,19 @@ impl Jogo {
         Estado { tela, partida, trabuco, quadro_fase, mortos, total, tiros }
     }
 
+    /// Retângulo na tela de um botão ou figura: [x0, y0, x1, y1, visível]. Ex.: "game.hud.map_btn".
+    pub fn retangulo(&self, c: &str) -> Option<[f64; 5]> {
+        tas::retangulo(&mut self.pl.lock().unwrap(), c)
+    }
+
+    /// Estado do sorteio (Math.random). 0 = ainda não usado.
+    pub fn sorteio(&self) -> u32 {
+        *self.pl.lock().unwrap().tas_sorteio()
+    }
+    pub fn por_sorteio(&self, v: u32) {
+        *self.pl.lock().unwrap().tas_sorteio() = v;
+    }
+
     pub fn corpos(&self) -> Vec<Corpo> {
         tas::corpos(&mut self.pl.lock().unwrap())
     }

@@ -5,4 +5,3 @@
 380 clique 640 425
 420 clique 360 400
 460 clique 331 318
-600 clique 615 328

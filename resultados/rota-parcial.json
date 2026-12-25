@@ -394,7 +394,29 @@
   "13002 espaco",
   "13049 espaco",
   "13149 clique 608 521",
-  "13150 clique 455 334"
+  "13150 clique 455 334",
+  "13151 clique 398 321",
+  "13152 r",
+  "13207 espaco",
+  "13245 espaco",
+  "13274 espaco",
+  "13278 espaco",
+  "13320 espaco",
+  "13555 clique 608 521",
+  "13556 clique 455 334",
+  "13557 clique 424 128",
+  "13558 r",
+  "13618 clique 341 520",
+  "13621 clique 340 542",
+  "13621 espaco",
+  "13664 espaco",
+  "13693 espaco",
+  "13713 clique 473 520",
+  "13722 clique 472 484",
+  "13724 espaco",
+  "13762 espaco",
+  "13951 clique 608 521",
+  "13952 clique 455 334"
  ],
  "rota": [
   {
@@ -1276,6 +1298,61 @@
    "fim": 13149,
    "quadros": 315,
    "acoes": "12896 clique 341 520; 12899 clique 340 542; 12903 espaco; 12940 espaco; 12969 espaco; 12989 clique 473 520; 12998 clique 472 484; 13002 espaco; 13049 espaco",
+   "candidato": 0,
+   "tela": "main_map"
+  },
+  {
+   "i": 46,
+   "nome": "Castle Conolopolis",
+   "entrada": 13151,
+   "resumo": [
+    "proj 5: 4242 tiros em 275.97s = 922 tiros/min; 1608484 quadros = 5829 quadros/s; 3 soluções guardadas",
+    "proj 7: 4242 tiros em 136.23s = 1868 tiros/min; 860592 quadros = 6317 quadros/s; 0 soluções guardadas",
+    "proj 3: 4242 tiros em 169.76s = 1499 tiros/min; 874552 quadros = 5152 quadros/s; 0 soluções guardadas",
+    "proj 13: 4242 tiros em 157.92s = 1612 tiros/min; 837577 quadros = 5304 quadros/s; 0 soluções guardadas",
+    "proj 14: 4242 tiros em 120.43s = 2113 tiros/min; 813854 quadros = 6758 quadros/s; 0 soluções guardadas",
+    "proj 11: 4242 tiros em 111.24s = 2288 tiros/min; 755753 quadros = 6794 quadros/s; 0 soluções guardadas",
+    "seq [13, 5] atrasos [29]: 4242 tiros em 119.81s = 2124 tiros/min; 739567 quadros = 6173 quadros/s; 0 soluções guardadas",
+    "seq [13, 7] atrasos [26]: 4242 tiros em 121.39s = 2097 tiros/min; 750457 quadros = 6182 quadros/s; 0 soluções guardadas"
+   ],
+   "candidatos": 3,
+   "falhas": [],
+   "busca_s": 1303.5,
+   "proj_entrada": 5,
+   "proj": 5,
+   "seq": null,
+   "fim": 13555,
+   "quadros": 405,
+   "acoes": "13207 espaco; 13245 espaco; 13274 espaco; 13278 espaco; 13320 espaco",
+   "candidato": 0,
+   "tela": "main_map"
+  },
+  {
+   "i": 47,
+   "nome": "Solid City",
+   "entrada": 13557,
+   "resumo": [
+    "proj 5: 4242 tiros em 271.70s = 937 tiros/min; 1568865 quadros = 5774 quadros/s; 0 soluções guardadas",
+    "proj 7: 4242 tiros em 179.56s = 1417 tiros/min; 1412424 quadros = 7866 quadros/s; 0 soluções guardadas",
+    "proj 3: 4242 tiros em 267.79s = 950 tiros/min; 1475074 quadros = 5508 quadros/s; 0 soluções guardadas",
+    "proj 13: 4242 tiros em 295.52s = 861 tiros/min; 1571024 quadros = 5316 quadros/s; 0 soluções guardadas",
+    "proj 14: 3030 tiros em 76.39s = 2380 tiros/min; 594400 quadros = 7781 quadros/s; 0 soluções guardadas",
+    "proj 11: 3030 tiros em 56.87s = 3196 tiros/min; 554210 quadros = 9744 quadros/s; 0 soluções guardadas",
+    "seq [13, 5] atrasos [29]: 4242 tiros em 295.46s = 861 tiros/min; 1570666 quadros = 5316 quadros/s; 3 soluções guardadas",
+    "seq [13, 7] atrasos [26]: 4242 tiros em 127.17s = 2001 tiros/min; 721835 quadros = 5676 quadros/s; 0 soluções guardadas"
+   ],
+   "candidatos": 3,
+   "falhas": [],
+   "busca_s": 1674.2,
+   "proj_entrada": 5,
+   "proj": 13,
+   "seq": [
+    13,
+    5
+   ],
+   "fim": 13951,
+   "quadros": 395,
+   "acoes": "13618 clique 341 520; 13621 clique 340 542; 13621 espaco; 13664 espaco; 13693 espaco; 13713 clique 473 520; 13722 clique 472 484; 13724 espaco; 13762 espaco",
    "candidato": 0,
    "tela": "main_map"
   }

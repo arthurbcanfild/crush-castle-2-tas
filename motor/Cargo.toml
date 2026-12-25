@@ -9,6 +9,12 @@ ruffle_core = { path = "../ruffle/core", features = ["default_font"] }
 ruffle_render = { path = "../ruffle/render" }
 chrono = "0.4"
 libc = "0.2"
+# só para gravar vídeo (motor gravar): desenho de verdade do Ruffle, em software (lavapipe)
+ruffle_render_wgpu = { path = "../ruffle/render/wgpu", optional = true }
+futures = { version = "0.3", optional = true }
+
+[features]
+video = ["dep:ruffle_render_wgpu", "dep:futures"]
 
 [profile.release]
 debug = 1

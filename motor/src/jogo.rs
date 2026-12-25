@@ -95,6 +95,40 @@ impl Jogo {
         }
     }
 
+    /// Igual a `abrir`, mas desenhando de verdade (para gravar vídeo). Precisa de um Vulkan, mesmo em software.
+    #[cfg(feature = "video")]
+    pub fn abrir_video(swf: &str, semente: i64) -> Jogo {
+        use ruffle_render_wgpu::backend::{WgpuRenderBackend, create_wgpu_instance, request_adapter_and_device};
+        use ruffle_render_wgpu::{descriptors::Descriptors, target::TextureTarget, wgpu};
+        tas::RELOGIO_MS.store(0, Ordering::Relaxed);
+        let d = std::fs::read(swf).expect("swf");
+        let movie = SwfMovieData::from_data(&d, "file:///a.swf".into(), None, None).expect("swf inválido");
+        let instance = create_wgpu_instance(wgpu::Backends::VULKAN, wgpu::BackendOptions::default(), None);
+        let (adapter, device, queue) =
+            futures::executor::block_on(request_adapter_and_device(wgpu::Backends::VULKAN, &instance, None, wgpu::PowerPreference::None)).expect("sem placa de vídeo (instale mesa-vulkan-drivers)");
+        let desc = std::sync::Arc::new(Descriptors::new(instance, adapter, device, queue));
+        let alvo = TextureTarget::new(&desc.device, (800, 550)).expect("alvo");
+        let pl = PlayerBuilder::new()
+            .with_movie(movie)
+            .with_renderer(WgpuRenderBackend::new(desc, alvo).expect("renderizador"))
+            .with_storage(Box::new(MemoryStorageBackend::default()))
+            .with_locale(Data(1_000_000_000_000_000 + semente))
+            .with_viewport_dimensions(800, 550, 1.0)
+            .with_load_behavior(LoadBehavior::Blocking)
+            .with_max_execution_duration(Duration::from_secs(100_000))
+            .with_autoplay(true)
+            .build();
+        Jogo { pl, quadro: 0, desenhar: true }
+    }
+    /// A imagem do quadro atual, 800x550, 4 bytes por ponto (RGBA).
+    #[cfg(feature = "video")]
+    pub fn foto(&self) -> Vec<u8> {
+        use ruffle_render_wgpu::{backend::WgpuRenderBackend, target::TextureTarget};
+        let mut p = self.pl.lock().unwrap();
+        let r = <dyn std::any::Any>::downcast_mut::<WgpuRenderBackend<TextureTarget>>(p.renderer_mut()).unwrap();
+        r.capture_frame().expect("captura").into_raw()
+    }
+
     /// Roda um quadro inteiro. As ações dadas antes valem para este quadro.
     pub fn passo(&mut self) {
         let mut p = self.pl.lock().unwrap();

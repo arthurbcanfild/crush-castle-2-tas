@@ -201,6 +201,32 @@ def main():
             print(f"castelo {i} ({fase['nome']}): PAROU — {len(cands)} candidatos, nenhum confirmado. {resumo}", flush=True)
             break
         fim, acoes, k = achou
+        if i == len(FASES) - 1:
+            # último castelo: a run termina no OK da janela de vitória (aparece 1 s depois do fim)
+            filme += [a.strip() for a in acoes.split(";")]
+            m.cmd(f"ir {fim} | {acoes}")
+            ok = None
+            for t in range(fim + 36, fim + 90):
+                linhas = m.cmd(f"testar {t} filhos=popup:4")
+                bt = [l for l in linhas if l.split(" ")[0].endswith(":ok_btn")]
+                if not bt:
+                    continue
+                x0, y0, x1, y1 = [float(v) for v in bt[0].rsplit(" ", 5)[1:5]]
+                x, y = (x0 + x1) / 2, (y0 + y1) / 2
+                es = estados(m.cmd(f"testar {t + 1} | {t + 1} clique {x:.0f} {y:.0f}"))
+                if es and es[-1]["tela"] != "main_game":
+                    ok = (t + 1, round(x), round(y), es[-1]["tela"])
+                    break
+            info.update(fim=fim, quadros=fim + 1 - (q - 1), acoes=acoes, candidato=k, ok=ok)
+            rota.append(info)
+            if ok:
+                filme.append(f"{ok[0]} clique {ok[1]} {ok[2]}")
+                m.cmd(f"ir {ok[0]} | {ok[0]} clique {ok[1]} {ok[2]}")
+                print(f"castelo {i} ({fase['nome']}): entrou {q - 1}, fim {fim}; OK final no quadro {ok[0]} (tela {ok[3]}); TOTAL {(ok[0] - 260) / 40:.3f}s desde o New Game", flush=True)
+            else:
+                print(f"castelo {i}: fim {fim}, mas não achei o OK final", flush=True)
+            q = ok[0] if ok else fim
+            break
         filme += [a.strip() for a in acoes.split(";")] + [f"{fim} clique {MAPA[0]} {MAPA[1]}", f"{fim + 1} clique {SIM[0]} {SIM[1]}"]
         es = estados(m.cmd(f"ir {fim + 1} | {acoes}; {fim} clique {MAPA[0]} {MAPA[1]}; {fim + 1} clique {SIM[0]} {SIM[1]}"))
         info.update(fim=fim, quadros=fim + 1 - (q - 1), acoes=acoes, candidato=k, tela=es[-1]["tela"])

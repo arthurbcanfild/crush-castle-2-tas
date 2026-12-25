@@ -4,7 +4,36 @@ Meta: ficar abaixo do recorde humano do Any% em Flash, **9:31** (DieselR8, 25/05
 O tempo vai do clique em "New Game" até o OK depois do último castelo.
 A run **não será postada** (decisão do usuário). Tudo roda na nuvem.
 
-## Onde estamos (25/12/2026): etapa 1 concluída
+## Onde estamos (25/12/2026): etapa 2 em andamento
+
+Etapa 1 (controle quadro a quadro no motor) está pronta; o resumo dela ficou mais abaixo.
+
+### O que a etapa 2 já mediu
+| Item | Resultado medido |
+|---|---|
+| Cópia da física em Rust (`rapido/`) | Dá o **mesmo resultado que o motor, bit a bit**, no castelo 1: 231 quadros seguidos com posição, ângulo, velocidade, sorteio e câmera idênticos. Mais 8 tiros variados (acertos e erros) e um plano de 2 tiros com recarga: todos iguais. |
+| Velocidade | Castelo 1: 2.020 tiros em 4 s nos 4 núcleos (~30 mil tiros/min), contra 57 tiros/min no motor. Castelo de 55 peças: ~3,6 mil quadros/s por núcleo. |
+| Piloto da rota (`ferramentas/rota.py`) | Encadeou os **25 primeiros castelos**: 172,8 s de jogo desde o "New Game" (quadro 7170). Em todos, o fim previsto pelo rápido foi o fim medido no motor (0 divergências). |
+| Troca de projétil | Medida no motor (`ferramentas/roda.py` → `resultados/roda.json`): a troca pega entre 61 e 69 quadros depois do R, conforme o projétil. |
+
+Ritmo até aqui: ~6,9 s por castelo. Se o resto mantiver o ritmo (não medido ainda), os 50 dariam perto de 5:45,
+bem abaixo de 9:31 (571,02 s; run de DieselR8: https://www.youtube.com/watch?v=uqZPZFVBy1E).
+
+### Como a etapa 2 funciona
+1. O motor (Ruffle sem tela) entra no castelo, aperta R e grava um **despejo**: todos os objetos da física
+   (corpos, formas, contatos, juntas, listas de reaproveitamento) e o estado do sorteio.
+2. O `rapido` carrega o despejo e testa milhares de tiros (lançar/soltar, 1 ou 2 tiros, com ou sem troca de projétil).
+3. O melhor plano é rodado no motor numa cópia (fork). Só entra no filme se o quadro do fim for o previsto.
+4. Clique no botão do mapa + "Yes", clique no castelo seguinte, e repete.
+
+### O que **não** foi provado
+- Que o Flash Player de verdade dá o mesmo resultado que o motor (vale o que já estava dito na etapa 1).
+- Que os tempos por castelo são os melhores possíveis: a busca atual olha 1 ou 2 tiros, 6 quadros de lançamento e
+  poucos projéteis alternativos (3 bombas, 3 ferros, bomba, 3 pedras).
+- Efeitos ainda não conferidos contra o motor por nunca terem sido usados num plano: paraquedas, bomba de detonador,
+  fogo, raio, gelo, ácido. O piloto só aceita plano confirmado no motor, então um erro aí aparece como "não confirmado".
+
+## Etapa 1 (concluída)
 
 | Pergunta da etapa 1 | Resposta medida |
 |---|---|
@@ -63,7 +92,30 @@ for d in $(seq 44 52); do echo "d$d | 461 r; 514 espaco; $((514+d)) espaco"; don
   `java -jar ffdec.jar -export script <pasta> swf/a.swf`.
 - `ferramentas/jogo.js` abre o jogo no Ruffle do navegador (para tirar fotos da tela). É lento e sem controle de quadro.
 
+### Comandos da etapa 2
+```
+ferramentas/decompilar.sh                 # baixa o JPEXS e decompila o jogo em /home/user/ctc2-src (fora do git)
+(cd rapido && cargo build --release)      # simulador rápido
+M=motor/target/release/motor; R=rapido/target/release/rapido
+
+# despejo no quadro do R e traço de cada quadro, pelo motor:
+$M swf/a.swf rodar filmes/castelo1-melhor.txt ate=692 despejo=461:saida/d.txt traco=saida/t.txt
+# o rápido refaz o trecho e compara bit a bit:
+$R comparar saida/d.txt saida/t.txt filmes/castelo1-melhor.txt de=461
+# ou tudo de uma vez:  ferramentas/conferir.sh <filme> <quadro do R> "<ações>" <último quadro>
+# busca: 1 ou mais tiros, com corte pelo melhor tempo
+$R buscar saida/d.txt q0=461 l=6 tiros=2 feixe=6 [troca=P:Q] [corte=Q]
+# piloto da rota inteira (de=N retoma do castelo N usando saida/rota/rota.json):
+python3 ferramentas/rota.py [de=N] [ate=N] [buscar="l=6 tiros=2 feixe=6 mostrar=6"] [trocas=7,5,6,3]
+```
+- `motor ... servir` fica aberto recebendo comandos (`ir`, `testar`, `filhos`, `num`, `txt`); é o que o piloto usa.
+- `TAS_RASTRO=1 motor ...` mostra quem pediu cada sorteio (`Math.random`).
+
 ## Arquivos
+- `rapido/` — cópia da física (`fisica.rs`), das regras do jogo (`jogo.rs`), leitor do despejo (`carga.rs`) e busca (`busca.rs`).
+- `ferramentas/rota.py`, `roda.py`, `conferir.sh`, `decompilar.sh`, `materiais.py` — piloto, medição da roda e apoio.
+- `guia-estrategias.json` — análise do vídeo do guia enviada pelo usuário (hipóteses por castelo).
+- `resultados/roda.json` — cliques para trocar de projétil; `resultados/rota-parcial.json` — filme e tempos já obtidos.
 - `motor/` — programa em Rust; `ruffle.patch` é o remendo no Ruffle (relógio falso, leitura do estado, sorteio).
 - `filmes/castelo1-entrada.txt` — do início até o clique no castelo 1 (quadro 460; "New Game" no 260).
 - `filmes/castelo1-melhor.txt` — castelo 1 completo: R no 461, lança no 514, solta no 564, mapa 692, "Yes" 693.

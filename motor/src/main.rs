@@ -168,6 +168,34 @@ fn main() {
             let s = t0.elapsed().as_secs_f64();
             eprintln!("{n} tiros em {s:.1}s = {:.0} tiros/min com {par} processos", n as f64 * 60.0 / s);
         }
+        #[cfg(feature = "video")]
+        "gravar" => {
+            // motor <swf> gravar <filme> [de=N] ate=N [semente=S] > quadros.rgba
+            // Desenha de verdade e escreve cada quadro (800x550 RGBA) na saída; o estado vai para a saída de erro.
+            use std::io::Write;
+            let filme = ler_filme(&a[3]);
+            let mut j = Jogo::abrir_video(&a[1], op("semente", 0));
+            let (de, ate) = (op("de", 1) as u32, op("ate", 1000) as u32);
+            let mut ant = Estado::default();
+            let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+            while j.quadro < ate {
+                let q1 = j.quadro + 1;
+                for (_, x) in filme.iter().filter(|(q, _)| *q == q1) {
+                    j.agir(*x);
+                }
+                j.passo();
+                let e = j.estado();
+                let s = |e: &Estado| format!("{:?}", Estado { quadro_fase: 0.0, ..e.clone() });
+                if s(&e) != s(&ant) {
+                    let c = j.corpos();
+                    eprintln!("{} fase={} {}|{}|{} mortos={}/{} tiros={} corpos={} digital={:016x}", j.quadro, e.quadro_fase, e.tela, e.partida, e.trabuco, e.mortos, e.total, e.tiros, c.len(), digital(&c));
+                }
+                ant = e;
+                if j.quadro >= de {
+                    out.write_all(&j.foto()).unwrap();
+                }
+            }
+        }
         "servir" => {
             // motor <swf> servir [semente=S]: fica aberto e obedece a comandos lidos da entrada, um por linha.
             //   ir Q [despejo=arq] | ações      avança o jogo principal até o quadro Q aplicando as ações

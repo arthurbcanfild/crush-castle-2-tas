@@ -11,6 +11,7 @@ with human records; it shows how far the game can be pushed. This one was made a
 | | |
 |---|---|
 | Time | **352.975 s**, from the "New Game" click to the OK on the last castle's victory window |
+| Timing | Same start and end points as the speedrun.com Any% rules |
 | Castles | 50 of 50: 21 with one shot, 29 with two |
 | Fastest / slowest | Scenic View, 4.0 s / Remove Tab Before Use, 12.8 s |
 | Verification | Whole movie replayed from scratch: all 50 castles end on the predicted frame, 0 differences |
@@ -53,4 +54,3 @@ Tested on a clean copy of the code: same time, 50 castles, 0 differences.
 - That the real Flash Player gives the same result as Ruffle.
 - That this is the fastest possible time. The search only looked at 1 or 2 shots, and did not try switching projectiles
   in castles 1 to 25.
-- Exactly where the human record starts and stops the clock. The number comes from an analysis of the video.

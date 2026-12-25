@@ -5,7 +5,9 @@ Measurements, how the game works inside, commands and files. All commands are ru
 Goal: get below the human Any% record in Flash, **9:31** (DieselR8, May 25, 2025, speedrun.com).
 How the project was made, what got stuck and what is still open: [process.md](process.md).
 
-The clock runs from the "New Game" click to the OK after the last castle.
+The clock runs from the "New Game" click to the OK after the last castle. These are the same points as in the
+[speedrun.com](https://www.speedrun.com/) Any% rules ("Timer start when you select new game", "Run ends when you press ok
+after beating the final castle"), read on December 25, 2026.
 
 ## Glossary
 The code, file names and command options are in Portuguese.
@@ -50,8 +52,8 @@ Difference: 218.0 s faster.
   clock of 25 ms per frame and a fixed random seed. In real Flash the random numbers and timing may differ.
 - That this is the fastest possible time. The search looked at plans with 1 or 2 shots, 6 launch frames per shot and few
   alternative projectiles; in castles 1 to 25 it did not even try switching projectiles. It can probably go lower.
-- How the human record is timed (where the clock starts and stops) was not checked, because YouTube cannot be opened from
-  the cloud machine. The comparison uses the number from the project owner's video analysis (9:31.020).
+- The human record's exact time to the millisecond. The video title says 9:31; the 9:31.020 used here comes from the
+  project owner's video analysis.
 - Once, when resuming at castle 43, the pilot failed to find the castle's button on the map; on a retry, it did. The
   cause was not found. The final movie does not depend on it (it was verified whole, from scratch).
 - **Bit-for-bit** equality was measured on castles 1 and 2 (wooden log). On the others, with bombs, fire, lightning and

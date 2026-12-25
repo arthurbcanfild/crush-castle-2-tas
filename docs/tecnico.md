@@ -1,7 +1,9 @@
-# TAS de Crush the Castle 2 (Flash)
+# Parte técnica
+
+Medições, como o jogo funciona por dentro, comandos e arquivos. Todos os comandos são dados na raiz do repositório.
 
 Meta: ficar abaixo do recorde humano do Any% em Flash, **9:31** (DieselR8, 25/05/2025, speedrun.com).
-Como o projeto foi feito, o que travou e o que ficou em aberto: `ANDAMENTO.md`.
+Como o projeto foi feito, o que travou e o que ficou em aberto: [processo.md](processo.md).
 
 O tempo vai do clique em "New Game" até o OK depois do último castelo.
 A run **não será postada** (decisão do usuário). Tudo roda na nuvem.
@@ -16,7 +18,7 @@ Diferença: 218,0 s a menos.
 - Filme: `filmes/rota-completa.txt` (teclas e cliques, quadro a quadro).
 - Conferência: `python3 ferramentas/final.py` roda o filme inteiro do zero no motor. Resultado: 50 castelos,
   50 fins de castelo nos quadros previstos, 0 diferenças, tela final `main_end` (`resultados/rota-conferida.json`).
-- Tempo por castelo: `resultados/tabela-castelos.md`.
+- Tempo por castelo: [resultados/tabela-castelos.md](../resultados/tabela-castelos.md).
 
 ### O que a etapa 2 mediu
 | Item | Resultado medido |
@@ -27,7 +29,7 @@ Diferença: 218,0 s a menos.
 | Troca de projétil | Cliques medidos no motor (`ferramentas/roda.py` → `resultados/roda.json`): logo depois do R a troca pega entre 61 e 69 quadros; no meio do castelo, o piloto mede o atraso com tiros de teste. Houve troca em 15 castelos; em 5 deles há troca entre o 1º e o 2º tiro (gelo → 3 ferros ou 3 bombas). |
 | Abertura curta | Do "New Game" ao 1º castelo em 7 quadros (o piloto usava 200): cliques nos quadros 261, 262 (história), 263 (região) e 267 (castelo). O resto do filme foi adiantado em 193 quadros e conferido inteiro. |
 | Saída dos castelos | Clique no botão do mapa no quadro do fim e "Yes" no seguinte; o castelo seguinte é clicado 1 quadro depois (3 ou 4 quando abre província nova). |
-| Vídeo | `motor gravar` desenha de verdade (Ruffle + Vulkan em software) e gravou o filme inteiro: 14.245 quadros, 356,1 s a 40 qps, 800x550, sem som. Durante a gravação os 50 castelos terminaram nos mesmos quadros do motor sem tela e a tela final foi `main_end`. O vídeo (56 MB) **não está no git** por causa do tamanho; foi entregue na conversa e pode ser refeito com os comandos abaixo. |
+| Vídeo | `motor gravar` desenha de verdade (Ruffle + Vulkan em software) e gravou o filme inteiro: 14.245 quadros, 356,1 s a 40 qps, 800x550, sem som. Durante a gravação os 50 castelos terminaram nos mesmos quadros do motor sem tela e a tela final foi `main_end`. O vídeo (56 MB) **não está no git** por causa do tamanho; foi entregue ao dono do projeto e pode ser refeito com os comandos abaixo. |
 
 ### O que **não** foi provado
 - Que o Flash Player de verdade dá o mesmo resultado que o Ruffle (motor). O filme vale para o Ruffle 0.8.0 com
@@ -139,7 +141,7 @@ python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
 - `TAS_RASTRO=1 motor ...` mostra quem pediu cada sorteio (`Math.random`).
 
 ## Arquivos
-- `ANDAMENTO.md` — história do projeto, problemas, lições e pendências.
+- `docs/processo.md` — história do projeto, problemas, lições e pendências. `docs/guia-notas.md` — dicas do guia do DieselR8.
 - `rapido/` — cópia da física (`fisica.rs`), das regras do jogo (`jogo.rs`), leitor do despejo (`carga.rs`) e busca (`busca.rs`).
 - `ferramentas/rota.py`, `roda.py`, `conferir.sh`, `decompilar.sh`, `materiais.py` — piloto, medição da roda e apoio.
 - `guia-estrategias.json` — análise do vídeo do guia enviada pelo usuário (hipóteses por castelo).
@@ -150,7 +152,7 @@ python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
 - `filmes/ate-castelo5.txt` — do início até o mapa depois do castelo 5; ponto de partida do `roda.py`.
 - `filmes/castelo1-entrada.txt` — do início até o clique no castelo 1 (quadro 460; "New Game" no 260).
 - `filmes/castelo1-melhor.txt` — castelo 1 completo: R no 461, lança no 514, solta no 564, mapa 692, "Yes" 693.
-- `resultados/` — varreduras do castelo 1. `fases.json` — os 50 castelos. `guia-notas.md` — dicas do guia do DieselR8.
+- `resultados/` — varreduras do castelo 1. `fases.json` — os 50 castelos.
 
 ## Próximos passos possíveis (nada disto foi feito)
 - Refazer os castelos 1 a 25 testando troca de projétil (o piloto só passou a testar do 26 em diante).
@@ -158,6 +160,5 @@ python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
 - Conferir o filme num Flash Player de verdade (fora da nuvem).
 
 ## Vídeos indicados pelo usuário (YouTube bloqueado na nuvem)
-- Guia: https://youtu.be/6woGQaAKlgE (55:40; resumo em `guia-notas.md`)
-- https://youtu.be/ojgAh4JM7Oo é uma run do Crush the Castle **1**, não do 2 (correção do usuário, repassada pela
-  sessão que criou esta). Não serve de referência. O recorde a bater continua sendo 9:31 no Any% do jogo 2.
+- Guia: https://youtu.be/6woGQaAKlgE (55:40; resumo em [guia-notas.md](guia-notas.md))
+- https://youtu.be/ojgAh4JM7Oo é uma run do Crush the Castle **1**, não do 2 (correção do usuário). Não serve de referência. O recorde a bater continua sendo 9:31 no Any% do jogo 2.

@@ -110,10 +110,10 @@ index 5566a440..e1b99a0f 100644
      }
 diff --git a/core/src/tas.rs b/core/src/tas.rs
 new file mode 100644
-index 00000000..a36b2807
+index 00000000..89031cfb
 --- /dev/null
 +++ b/core/src/tas.rs
-@@ -0,0 +1,279 @@
+@@ -0,0 +1,298 @@
 +//! Acréscimo do projeto crush-castle-tas: relógio falso e leitura do estado do jogo.
 +use crate::avm2::property::Property;
 +use crate::avm2::{Activation, Object, TObject, Value};
@@ -198,6 +198,18 @@ index 00000000..a36b2807
 +pub fn numeros<const N: usize>(pl: &mut Player, cs: [&str; N]) -> [f64; N] {
 +    com_raiz(pl, |x, r| cs.map(|c| num(caminho(x, r, c)))).unwrap_or([f64::NAN; N])
 +}
++/// SÓ PARA TESTES (nunca num filme): escreve um número numa propriedade dinâmica, ex. "saveObject.provincesUnlocked".
++pub fn por_numero(pl: &mut Player, c: &str, v: f64) -> bool {
++    com_raiz(pl, |x, r| {
++        let (pai, nome) = c.rsplit_once('.')?;
++        let o = caminho(x, r, pai)?;
++        let mut act = Activation::from_nothing(x);
++        let n = AvmString::new_utf8(act.gc(), nome);
++        o.set_public_property(n, Value::Number(v), &mut act).ok()
++    })
++    .flatten()
++    .is_some()
++}
 +/// Textos em cada caminho a partir de `Main`; "" se não houver.
 +pub fn textos<const N: usize>(pl: &mut Player, cs: [&str; N]) -> [String; N] {
 +    com_raiz(pl, |x, r| {
@@ -258,7 +270,14 @@ index 00000000..a36b2807
 +    fn rec<'gc>(d: DisplayObject<'gc>, nome: String, vis: bool, prof: u32, saida: &mut Vec<String>) {
 +        let Some(cont) = d.as_container() else { return };
 +        for (i, f) in cont.iter_render_list().enumerate() {
-+            let b = f.world_bounds(BoundsMode::Engine);
++            let mut b = f.world_bounds(BoundsMode::Engine);
++            // botão: o que vale para o clique é a área de toque
++            if let Some(bt) = f.as_avm2_button()
++                && let Some(h) = bt.get_state_child(swf::ButtonState::HIT_TEST)
++            {
++                let m = f.local_to_global_matrix() * h.base().matrix();
++                b = h.bounds_with_transform(&m, BoundsMode::Engine);
++            }
 +            let v = vis && f.visible();
 +            let n = format!("{nome}/{}:{}", i, f.name().map(|x| x.to_string()).unwrap_or_default());
 +            saida.push(format!(

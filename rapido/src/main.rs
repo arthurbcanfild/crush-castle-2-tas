@@ -123,7 +123,7 @@ fn main() {
         }
         "buscar" => {
             // rapido buscar <despejo> q0=<quadro do despejo> [tiros=N] [feixe=N] [l=N] [rmin=N] [rmax=N]
-            //        [horizonte=N] [limite=N] [mostrar=N]
+            //        [horizonte=N] [limite=N] [mostrar=N] [troca=P:Q]
             let mut base = carga::carregar(&std::fs::read_to_string(&a[2]).unwrap());
             base.entrada();
             let q0 = op("q0", 0) as u32;
@@ -138,7 +138,20 @@ fn main() {
                 limite: q0 + op("limite", 1500) as u32,
             };
             let t0 = std::time::Instant::now();
-            let r = busca::buscar(base, q0, &cfg);
+            // troca=P:Q — no quadro Q (do motor) o projétil P é escolhido na roda (o piloto põe os cliques no filme)
+            let mut q = q0 + 1;
+            if let Some(t) = a.iter().find_map(|x| x.strip_prefix("troca=")) {
+                let (p, f) = t.split_once(':').unwrap();
+                let (p, f): (u16, u32) = (p.parse().unwrap(), f.parse().unwrap());
+                while q < f {
+                    base.quadro();
+                    base.passo_camera();
+                    q += 1;
+                }
+                assert!(base.jogo.estado == jogo::PLAYING, "a roda só abre com a partida valendo");
+                base.escolher(p);
+            }
+            let r = busca::buscar(base, q, &cfg);
             let dt = t0.elapsed().as_secs_f64();
             println!("primeiro quadro com trabuco à vista: {}", r.primeiro);
             println!("{} tiros em {dt:.2}s = {:.0} tiros/min; {} quadros = {:.0} quadros/s; {} soluções guardadas", r.tiros, r.tiros as f64 / dt * 60.0, r.quadros, r.quadros as f64 / dt, r.solucoes.len());

@@ -182,9 +182,10 @@ fn expandir(no: &No, c: &Comum, continua: bool) -> (Vec<((i32, i64), No)>, u32) 
     (saida.into_inner().unwrap(), primeiro)
 }
 
-pub fn buscar(base: Sim, q0: u32, cfg: &Config) -> Resultado {
+/// `q`: próximo quadro do motor a simular a partir de `base`.
+pub fn buscar(base: Sim, q: u32, cfg: &Config) -> Resultado {
     let c = Comum { cfg, corte: AtomicU32::new(cfg.limite), sol: Mutex::new(vec![]), quadros: AtomicU64::new(0), tiros: AtomicU64::new(0) };
-    let mut feixe = vec![No { s: base, q: q0 + 1, acoes: vec![] }];
+    let mut feixe = vec![No { s: base, q, acoes: vec![] }];
     let mut primeiro = 0;
     for nivel in 1..=cfg.tiros {
         let mut cands = vec![];

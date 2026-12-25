@@ -230,6 +230,9 @@ fn main() {
                             for c in p.iter().filter_map(|x| x.strip_prefix("num=")) {
                                 println!("{c} = {}", ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), [c])[0]);
                             }
+                            for c in p.iter().filter_map(|x| x.strip_prefix("txt=")) {
+                                println!("{c} = {}", ruffle_core::tas::textos(&mut j.pl.lock().unwrap(), [c])[0]);
+                            }
                             std::io::stdout().flush().unwrap();
                             unsafe { libc::_exit(0) };
                         }
@@ -242,6 +245,9 @@ fn main() {
                         }
                     }
                     "num" => println!("{} = {}", p[1], ruffle_core::tas::numeros(&mut j.pl.lock().unwrap(), [p[1]])[0]),
+                    "txt" => println!("{} = {}", p[1], ruffle_core::tas::textos(&mut j.pl.lock().unwrap(), [p[1]])[0]),
+                    // só para testes: muda um número do jogo (o filme deixa de valer como run)
+                    "por" => println!("{}", ruffle_core::tas::por_numero(&mut j.pl.lock().unwrap(), p[1], p[2].parse().unwrap())),
                     "" => {}
                     o => println!("comando desconhecido: {o}"),
                 }

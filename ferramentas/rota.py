@@ -183,4 +183,5 @@ def main():
     print(f"fim: {len(rota)} castelos, quadro {q}, {time.time() - t0:.0f}s de máquina")
 
 
-main()
+if __name__ == "__main__":
+    main()

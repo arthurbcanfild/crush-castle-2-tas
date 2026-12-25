@@ -45,6 +45,7 @@ Em Linux, com Rust, Node e Python:
 ./preparar.sh     # baixa o Ruffle 0.8.0, aplica o remendo e compila
 python3 ferramentas/final.py rota=resultados/rota-completa-piloto.json
 ```
+Testado numa cópia limpa do código: o mesmo tempo, 50 castelos e 0 diferenças.
 
 ## O que não foi provado
 - Que o Flash Player de verdade dá o mesmo resultado que o Ruffle.

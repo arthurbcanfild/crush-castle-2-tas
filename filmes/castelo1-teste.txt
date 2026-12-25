@@ -1,0 +1,10 @@
+221 espaco
+260 clique 150 256
+300 clique 700 510
+340 clique 700 510
+380 clique 640 425
+420 clique 360 400
+460 clique 331 318
+600 clique 615 328
+640 clique 400 300
+700 clique 400 300

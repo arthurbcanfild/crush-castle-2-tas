@@ -1,0 +1,17 @@
+[package]
+name = "motor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# preparar.sh baixa o Ruffle 0.8.0 em ../ruffle e aplica ruffle.patch
+ruffle_core = { path = "../ruffle/core", features = ["default_font"] }
+ruffle_render = { path = "../ruffle/render" }
+chrono = "0.4"
+libc = "0.2"
+
+[profile.release]
+debug = 1
+panic = "abort"
+
+[workspace]

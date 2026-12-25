@@ -1,0 +1,161 @@
+diff --git a/core/src/avm2/globals/flash/utils.rs b/core/src/avm2/globals/flash/utils.rs
+index bcbc1e73..86e96b60 100644
+--- a/core/src/avm2/globals/flash/utils.rs
++++ b/core/src/avm2/globals/flash/utils.rs
+@@ -8,7 +8,6 @@ use crate::avm2::{Activation, Error, Value};
+ use crate::string::AvmString;
+ use crate::string::WString;
+ use std::fmt::Write;
+-use web_time::Instant;
+ 
+ pub mod byte_array;
+ pub mod dictionary;
+@@ -21,10 +20,8 @@ pub fn get_timer<'gc>(
+     _this: Value<'gc>,
+     _args: FunctionArgs<'_, 'gc>,
+ ) -> Result<Value<'gc>, Error<'gc>> {
+-    Ok((Instant::now()
+-        .duration_since(activation.context.start_time)
+-        .as_millis() as u32)
+-        .into())
++    let _ = activation;
++    Ok(crate::tas::relogio().into())
+ }
+ 
+ /// Implements `flash.utils.setInterval`
+diff --git a/core/src/input.rs b/core/src/input.rs
+index 922d13ea..7d469315 100644
+--- a/core/src/input.rs
++++ b/core/src/input.rs
+@@ -281,7 +281,7 @@ impl InputManager {
+     }
+ 
+     fn update_last_click(&mut self, x: f64, y: f64, index: Option<usize>) -> usize {
+-        let time = Utc::now();
++        let time = chrono::DateTime::from_timestamp_millis(crate::tas::relogio() as i64).unwrap();
+         let index = index.unwrap_or_else(|| {
+             let Some(last_click) = self.last_click.as_ref() else {
+                 return 0;
+diff --git a/core/src/lib.rs b/core/src/lib.rs
+index e2713e04..27dfe62b 100644
+--- a/core/src/lib.rs
++++ b/core/src/lib.rs
+@@ -45,6 +45,7 @@ mod streams;
+ pub mod string;
+ mod system_properties;
+ pub mod tag_utils;
++pub mod tas;
+ mod tessellation_cache;
+ pub mod timer;
+ mod types;
+diff --git a/core/src/tas.rs b/core/src/tas.rs
+new file mode 100644
+index 00000000..685e65a1
+--- /dev/null
++++ b/core/src/tas.rs
+@@ -0,0 +1,105 @@
++//! Acréscimo do projeto crush-castle-tas: relógio falso e leitura do estado do jogo.
++use crate::avm2::property::Property;
++use crate::avm2::{Object, TObject, Value};
++use crate::display_object::{TDisplayObject};
++use crate::player::Player;
++use std::sync::atomic::{AtomicU32, Ordering};
++
++/// Milissegundos que `getTimer()` devolve.
++pub static RELOGIO_MS: AtomicU32 = AtomicU32::new(0);
++pub fn relogio() -> u32 {
++    RELOGIO_MS.load(Ordering::Relaxed)
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct Corpo {
++    pub id: u32,
++    pub classe: String,
++    pub material: String,
++    pub x: f64,
++    pub y: f64,
++    pub a: f64,
++    pub vx: f64,
++    pub vy: f64,
++    pub w: f64,
++    pub dorme: bool,
++}
++
++/// Campo por nome, ignorando o namespace (para ler também os privados).
++fn campo<'gc>(o: Object<'gc>, nome: &str) -> Option<Value<'gc>> {
++    for (n, _, p) in o.vtable().resolved_traits().iter() {
++        if let Property::Slot { slot_id } | Property::ConstSlot { slot_id } = p
++            && n.as_wstr() == nome.as_bytes()
++        {
++            return Some(o.get_slot(*slot_id));
++        }
++    }
++    None
++}
++fn obj<'gc>(v: Option<Value<'gc>>) -> Option<Object<'gc>> {
++    v.and_then(|v| v.as_object())
++}
++fn num(v: Option<Value<'_>>) -> f64 {
++    match v {
++        Some(Value::Number(n)) => n,
++        Some(Value::Integer(n)) => n as f64,
++        Some(Value::Bool(b)) => b as u8 as f64,
++        _ => f64::NAN,
++    }
++}
++fn caminho<'gc>(raiz: Object<'gc>, c: &str) -> Option<Value<'gc>> {
++    let mut v = Value::Object(raiz);
++    for p in c.split('.') {
++        v = campo(v.as_object()?, p)?;
++    }
++    Some(v)
++}
++fn com_raiz<R>(pl: &mut Player, f: impl for<'gc> FnOnce(Object<'gc>) -> R) -> Option<R> {
++    pl.mutate_with_update_context(|c| {
++        let r = c.stage.root_clip()?.object2()?;
++        Some(f(r.into()))
++    })
++}
++
++/// Números em cada caminho a partir de `Main` (ex.: "game.peopleKilled"); NaN se não houver.
++pub fn numeros<const N: usize>(pl: &mut Player, cs: [&str; N]) -> [f64; N] {
++    com_raiz(pl, |r| cs.map(|c| num(caminho(r, c)))).unwrap_or([f64::NAN; N])
++}
++/// Textos em cada caminho a partir de `Main`; "" se não houver.
++pub fn textos<const N: usize>(pl: &mut Player, cs: [&str; N]) -> [String; N] {
++    com_raiz(pl, |r| {
++        cs.map(|c| match caminho(r, c) {
++            Some(Value::String(s)) => s.to_string(),
++            _ => String::new(),
++        })
++    })
++    .unwrap_or_else(|| cs.map(|_| String::new()))
++}
++/// Corpos móveis do castelo, na ordem interna da física.
++pub fn corpos(pl: &mut Player) -> Vec<Corpo> {
++    com_raiz(pl, |r| {
++        let mut v = vec![];
++        let mut b = obj(caminho(r, "game.space.activeBodies"));
++        while let Some(o) = b {
++            let xy = |c: &str, d: &str| num(obj(campo(o, c)).and_then(|p| campo(p, d)));
++            v.push(Corpo {
++                id: num(campo(o, "bodyID")) as u32,
++                classe: o.instance_class().name().local_name().to_string(),
++                material: match campo(o, "material") {
++                    Some(Value::String(s)) => s.to_string(),
++                    _ => String::new(),
++                },
++                x: xy("p", "x"),
++                y: xy("p", "y"),
++                a: num(campo(o, "a")),
++                vx: xy("v", "x"),
++                vy: xy("v", "y"),
++                w: num(campo(o, "w")),
++                dorme: num(campo(o, "isSleeping")) == 1.0,
++            });
++            b = obj(campo(o, "next"));
++        }
++        v
++    })
++    .unwrap_or_default()
++}

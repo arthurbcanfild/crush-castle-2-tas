@@ -16,6 +16,13 @@ OP = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
 ATE = int(OP.get("ate", 50))
 BUSCAR = OP.get("buscar", "l=6 tiros=2 feixe=6 mostrar=6").split()
 MAPA, SIM = (608, 521), (455, 334)
+PROJ = ["rw", "rwc", "rs", "rsc", "ri", "ric", "rb", "rbc", "rfb", "rpb", "rrb", "rf", "rl", "rr", "ra", "rp"]
+SECAO = [0] * 6 + [1] * 5 + [2] * 5
+# projéteis que a busca não sabe usar sozinhos (pavio de 7 s, paraquedas, detonador): troca sempre
+RUINS = {int(x) for x in OP.get("ruins", "8,9,10").split(",") if x}
+# para quais projéteis vale tentar trocar
+TROCAS = [int(x) for x in OP.get("trocas", "7,5,6,3").split(",") if x]
+RODA = json.load(open("resultados/roda.json")) if os.path.exists("resultados/roda.json") else {}
 FASES = json.load(open("fases.json"))
 
 
@@ -143,22 +150,50 @@ def main():
         m.cmd(f"ir {q + 1} despejo={desp} | {q + 1} r")
         q += 1
         tb = time.time()
-        r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + BUSCAR, capture_output=True, text=True).stdout
+        # projétil carregado e projéteis liberados
+        cur = int(float(m.cmd("num game.hud._projectileIndex")[0].split("= ")[1]))
+        livres = min(15, int(float(m.cmd("num saveObject.provincesUnlocked")[0].split("= ")[1])))
+        opcoes = [] if cur in RUINS else [(cur, "", 0)]
+        for p in TROCAS:
+            if p >= livres or p == cur:
+                continue
+            cl = RODA.get(str(SECAO[cur]), {}).get(str(p))
+            if not cl:
+                continue
+            # confere no motor em que quadro a troca pega (pode variar 1 quadro)
+            for desl in (0, 1, 2, -1):
+                ac = "; ".join(f"{q + d + desl} clique {x} {y}" for d, x, y in cl)
+                qt = q + cl[-1][0] + desl
+                t = m.cmd(f"testar {qt} txt=game.trebuchet._projectileMaterial | {ac}")
+                if any(l.startswith("game.trebuchet._projectileMaterial") and l.split("= ")[1].strip() == PROJ[p] for l in t):
+                    opcoes.append((p, ac, qt))
+                    break
+        achou, falhas, cands, resumo, melhor = None, [], [], [], None
+        for p, cliques, qt in opcoes:
+            extra = [f"troca={p}:{qt}"] if cliques else []
+            if melhor:
+                extra.append(f"corte={melhor[0]}")
+            r = subprocess.run([RAPIDO, "buscar", desp, f"q0={q}"] + BUSCAR + extra, capture_output=True, text=True).stdout
+            cs = [l for l in r.splitlines() if l.startswith("CAND")]
+            resumo += [f"proj {p}: " + l for l in r.splitlines() if "tiros em" in l]
+            cands += cs
+            for k, c in enumerate(cs[:6]):
+                cab, acoes = c.split("|")
+                fim = int(cab.split()[1].split("=")[1])
+                if melhor and fim >= melhor[0]:
+                    break
+                acoes = (cliques + "; " if cliques else "") + acoes.strip()
+                es = estados(m.cmd(f"testar {fim} | {acoes}"))
+                fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
+                if fim_motor == fim:
+                    melhor = (fim, acoes, k, p)
+                    break
+                falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes, proj=p))
+                print(f"  castelo {i}: projétil {p}, candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes}", flush=True)
+        if melhor:
+            achou = melhor[:3]
         tb = time.time() - tb
-        cands = [l for l in r.splitlines() if l.startswith("CAND")]
-        resumo = [l for l in r.splitlines() if "tiros em" in l]
-        achou, falhas = None, []
-        for k, c in enumerate(cands[:10]):
-            cab, acoes = c.split("|")
-            fim = int(cab.split()[1].split("=")[1])
-            es = estados(m.cmd(f"testar {fim} | {acoes}"))
-            fim_motor = next((x["q"] for x in es if x["partida"] == "ended"), 0)
-            if fim_motor == fim:
-                achou = (fim, acoes.strip(), k)
-                break
-            falhas.append(dict(previsto=fim, motor=fim_motor, acoes=acoes.strip()))
-            print(f"  castelo {i}: candidato {k} previu fim={fim}, motor deu {fim_motor or 'nada'}: {acoes.strip()}", flush=True)
-        info = dict(i=i, nome=fase["nome"], entrada=q - 1, resumo=resumo, candidatos=len(cands), falhas=falhas, busca_s=round(tb, 1))
+        info = dict(i=i, nome=fase["nome"], entrada=q - 1, resumo=resumo, candidatos=len(cands), falhas=falhas, busca_s=round(tb, 1), proj_entrada=cur, proj=melhor[3] if melhor else None)
         if not achou:
             info["erro"] = "sem tiro confirmado"
             rota.append(info)
@@ -170,7 +205,7 @@ def main():
         es = estados(m.cmd(f"ir {fim + 1} | {acoes}; {fim} clique {MAPA[0]} {MAPA[1]}; {fim + 1} clique {SIM[0]} {SIM[1]}"))
         info.update(fim=fim, quadros=fim + 1 - (q - 1), acoes=acoes, candidato=k, tela=es[-1]["tela"])
         rota.append(info)
-        print(f"castelo {i} ({fase['nome']}): entrou {q - 1}, fim {fim}, {info['quadros']} quadros, {acoes.count('espaco') // 2} tiro(s), busca {tb:.0f}s; tela {es[-1]['tela']}; total {(fim + 1 - 260) / 40:.1f}s desde o New Game", flush=True)
+        print(f"castelo {i} ({fase['nome']}): entrou {q - 1}, fim {fim}, {info['quadros']} quadros, projétil {PROJ[melhor[3]]}, {acoes.count('espaco') // 2} tiro(s), busca {tb:.0f}s; tela {es[-1]['tela']}; total {(fim + 1 - 260) / 40:.1f}s desde o New Game", flush=True)
         q = fim + 1
         salvar(filme, rota)
         if es[-1]["tela"] != "main_map" or i + 1 >= len(FASES):

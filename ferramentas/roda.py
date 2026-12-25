@@ -75,28 +75,28 @@ def main():
     q = max(int(l.split()[0]) for l in filme)
     m.cmd(f"ir {q} | " + "; ".join(filme))
     print(m.cmd("por saveObject.provincesUnlocked 15"))
+    # entra e sai uma vez: o jogo "descobre" as províncias novas (e escolhe sozinho o último projétil)
+    q = entrar(m, [], q, 5)
+    e = estados(m.cmd(f"ir {q + 3} | {q + 1} clique 608 521; {q + 2} clique 455 334"))
+    assert e[-1]["tela"] == "main_map", e
+    q += 3
     tudo = {}
-    for sec0 in range(3):
+    for alvo in (6, 0, None):
         q = entrar(m, [], q, 5)
-        m.cmd(f"ir {q + 59} | {q + 1} r")
+        e = estados(m.cmd(f"ir {q + 59} | {q + 1} r"))
         r0 = q + 1
+        sec0 = int(float(m.cmd("num game.hud._curWheelSection")[0].split("= ")[1]))
+        print(f"R no quadro {r0}; estado no quadro {r0 + 58}: {e[-1]}; seção {sec0}", flush=True)
         tudo[sec0] = medir(m, r0, sec0)
         json.dump(tudo, open("saida/roda.json", "w"), indent=1)
-        if sec0 == 2:
+        if alvo is None:
             break
-        # escolhe um projétil da seção seguinte, volta ao mapa e entra de novo: a roda passa a abrir nela
-        alvo = 6 if sec0 == 0 else 11
+        # escolhe um projétil de outra seção, volta ao mapa e entra de novo: a roda passa a abrir nela
         ac = "; ".join(f"{r0 + d} clique {x} {y}" for d, x, y in tudo[sec0][alvo])
         fim = r0 + tudo[sec0][alvo][-1][0]
         e = estados(m.cmd(f"ir {fim + 3} | {ac}; {fim + 1} clique 608 521; {fim + 2} clique 455 334"))
         assert e[-1]["tela"] == "main_map", e
         q = fim + 3
-        if sec0 == 0:
-            # a primeira volta ao mapa depois de liberar tudo abre o mapa do mundo; entra e sai uma vez
-            q = entrar(m, [], q, 5)
-            e = estados(m.cmd(f"ir {q + 3} | {q + 1} clique 608 521; {q + 2} clique 455 334"))
-            assert e[-1]["tela"] == "main_map", e
-            q += 3
 
 
 main()

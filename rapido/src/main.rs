@@ -135,7 +135,8 @@ fn main() {
                 tiros: op("tiros", 1) as u32,
                 feixe: op("feixe", 8) as usize,
                 guardar: op("mostrar", 15) as usize,
-                limite: q0 + op("limite", 1500) as u32,
+                // corte=Q: só interessam soluções que terminem antes do quadro Q
+                limite: (q0 + op("limite", 1500) as u32).min(op("corte", i64::MAX >> 33) as u32),
             };
             let t0 = std::time::Instant::now();
             // troca=P:Q — no quadro Q (do motor) o projétil P é escolhido na roda (o piloto põe os cliques no filme)

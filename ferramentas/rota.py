@@ -154,7 +154,9 @@ def main():
         cur = int(float(m.cmd("num game.hud._projectileIndex")[0].split("= ")[1]))
         livres = min(15, int(float(m.cmd("num saveObject.provincesUnlocked")[0].split("= ")[1])))
         opcoes = [] if cur in RUINS else [(cur, "", 0)]
-        for p in TROCAS:
+        # nas províncias das poções, testa também a poção da província e a de fogo
+        extras = [x for x in (fase["provincia"], 11) if 11 <= x <= 14 and x not in TROCAS]
+        for p in TROCAS + list(dict.fromkeys(extras)):
             if p >= livres or p == cur:
                 continue
             cl = RODA.get(str(SECAO[cur]), {}).get(str(p))

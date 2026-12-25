@@ -267,7 +267,9 @@
   "9018 espaco",
   "9067 espaco",
   "9193 clique 608 521",
-  "9194 clique 455 334"
+  "9194 clique 455 334",
+  "9195 clique 152 124",
+  "9196 r"
  ],
  "rota": [
   {
@@ -836,6 +838,23 @@
    "acoes": "9008 clique 473 520; 9017 clique 472 484; 9018 espaco; 9067 espaco",
    "candidato": 0,
    "tela": "main_map"
+  },
+  {
+   "i": 33,
+   "nome": "Remove Tab Before Use",
+   "entrada": 9195,
+   "resumo": [
+    "proj 5: 1818 tiros em 33.21s = 3285 tiros/min; 465204 quadros = 14008 quadros/s; 0 soluções guardadas",
+    "proj 7: 1818 tiros em 24.75s = 4408 tiros/min; 357855 quadros = 14461 quadros/s; 0 soluções guardadas",
+    "proj 6: 1818 tiros em 21.54s = 5064 tiros/min; 306296 quadros = 14221 quadros/s; 0 soluções guardadas",
+    "proj 3: 1818 tiros em 30.81s = 3540 tiros/min; 445866 quadros = 14471 quadros/s; 0 soluções guardadas"
+   ],
+   "candidatos": 0,
+   "falhas": [],
+   "busca_s": 129.6,
+   "proj_entrada": 5,
+   "proj": null,
+   "erro": "sem tiro confirmado"
   }
  ]
 }

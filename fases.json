@@ -1,0 +1,452 @@
+[
+{
+"provincia": 0,
+"castelo": 0,
+"nome": "Castle of Trainmeton",
+"pecas": 22,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 0,
+"castelo": 1,
+"nome": "First Day of Spring",
+"pecas": 7,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 1,
+"castelo": 0,
+"nome": "King of the Hill",
+"pecas": 25,
+"gente": 2,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 1,
+"castelo": 1,
+"nome": "Three Little Princes",
+"pecas": 18,
+"gente": 3,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 2,
+"castelo": 0,
+"nome": "Fort Hilly",
+"pecas": 28,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 2,
+"castelo": 1,
+"nome": "Stoneball Castle",
+"pecas": 55,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 3,
+"castelo": 0,
+"nome": "Great Tower",
+"pecas": 57,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 3,
+"castelo": 1,
+"nome": "Scaffolding",
+"pecas": 59,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 4,
+"castelo": 0,
+"nome": "Outpost",
+"pecas": 31,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 4,
+"castelo": 1,
+"nome": "Beach House",
+"pecas": 28,
+"gente": 7,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 5,
+"castelo": 0,
+"nome": "Scenic View",
+"pecas": 35,
+"gente": 3,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 5,
+"castelo": 1,
+"nome": "Window Shopping",
+"pecas": 49,
+"gente": 8,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 5,
+"castelo": 2,
+"nome": "Flooding Plains",
+"pecas": 51,
+"gente": 6,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 6,
+"castelo": 0,
+"nome": "Over a Cliff",
+"pecas": 61,
+"gente": 6,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 6,
+"castelo": 1,
+"nome": "Highly Explosive",
+"pecas": 58,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 6,
+"castelo": 2,
+"nome": "Gunpowder Storage",
+"pecas": 39,
+"gente": 3,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 7,
+"castelo": 0,
+"nome": "Privacy Wall",
+"pecas": 31,
+"gente": 1,
+"ouro": 3,
+"proj": []
+},
+{
+"provincia": 7,
+"castelo": 1,
+"nome": "Who Left That There?",
+"pecas": 76,
+"gente": 4,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 7,
+"castelo": 2,
+"nome": "Three Little Princesses",
+"pecas": 22,
+"gente": 3,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 7,
+"castelo": 3,
+"nome": "Junkyard Keeper",
+"pecas": 96,
+"gente": 1,
+"ouro": 4,
+"proj": []
+},
+{
+"provincia": 8,
+"castelo": 0,
+"nome": "Beach Front Castle",
+"pecas": 36,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 8,
+"castelo": 1,
+"nome": "Look Behind You",
+"pecas": 40,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 8,
+"castelo": 2,
+"nome": "Arrow Tower",
+"pecas": 41,
+"gente": 2,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 8,
+"castelo": 3,
+"nome": "Unmanned Tower",
+"pecas": 30,
+"gente": 2,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 9,
+"castelo": 0,
+"nome": "The Great Wall",
+"pecas": 13,
+"gente": 2,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 9,
+"castelo": 1,
+"nome": "Chain Reaction",
+"pecas": 75,
+"gente": 2,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 9,
+"castelo": 2,
+"nome": "High Bridge",
+"pecas": 64,
+"gente": 3,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 9,
+"castelo": 3,
+"nome": "I Re-Fuse",
+"pecas": 58,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 10,
+"castelo": 0,
+"nome": "From Above",
+"pecas": 28,
+"gente": 2,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 10,
+"castelo": 1,
+"nome": "Open the Hatch",
+"pecas": 33,
+"gente": 3,
+"ouro": 3,
+"proj": []
+},
+{
+"provincia": 10,
+"castelo": 2,
+"nome": "Weak Foundation",
+"pecas": 36,
+"gente": 2,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 10,
+"castelo": 3,
+"nome": "Well Set Stone",
+"pecas": 22,
+"gente": 3,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 11,
+"castelo": 0,
+"nome": "Light the Fuse",
+"pecas": 37,
+"gente": 5,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 11,
+"castelo": 1,
+"nome": "Remove Tab Before Use",
+"pecas": 54,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 11,
+"castelo": 2,
+"nome": "Sacrifice",
+"pecas": 59,
+"gente": 6,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 11,
+"castelo": 3,
+"nome": "Fire Proof Walls",
+"pecas": 62,
+"gente": 8,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 12,
+"castelo": 0,
+"nome": "Broken Circuit",
+"pecas": 45,
+"gente": 1,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 12,
+"castelo": 1,
+"nome": "Power Station",
+"pecas": 56,
+"gente": 8,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 12,
+"castelo": 2,
+"nome": "Antenna",
+"pecas": 49,
+"gente": 1,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 12,
+"castelo": 3,
+"nome": "Electrical Problems",
+"pecas": 70,
+"gente": 2,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 13,
+"castelo": 0,
+"nome": "Thick Walls",
+"pecas": 28,
+"gente": 3,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 13,
+"castelo": 1,
+"nome": "Iron Temple",
+"pecas": 84,
+"gente": 4,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 13,
+"castelo": 2,
+"nome": "Deep Within",
+"pecas": 68,
+"gente": 6,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 13,
+"castelo": 3,
+"nome": "Precarious",
+"pecas": 50,
+"gente": 5,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 14,
+"castelo": 0,
+"nome": "Bomb Shelter",
+"pecas": 26,
+"gente": 2,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 14,
+"castelo": 1,
+"nome": "Valley Palace",
+"pecas": 63,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 14,
+"castelo": 2,
+"nome": "Castle Conolopolis",
+"pecas": 75,
+"gente": 4,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 14,
+"castelo": 3,
+"nome": "Solid City",
+"pecas": 65,
+"gente": 3,
+"ouro": 2,
+"proj": []
+},
+{
+"provincia": 14,
+"castelo": 4,
+"nome": "Sewer Rats",
+"pecas": 39,
+"gente": 6,
+"ouro": 1,
+"proj": []
+},
+{
+"provincia": 14,
+"castelo": 5,
+"nome": "Ballroom Dance",
+"pecas": 59,
+"gente": 12,
+"ouro": 1,
+"proj": []
+}
+]

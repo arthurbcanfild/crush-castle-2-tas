@@ -7,4 +7,4 @@
 460 clique 331 318
 600 clique 615 328
 640 clique 400 300
-700 clique 400 300
+688 clique 400 300
